@@ -8,6 +8,12 @@ class RoleRubric(BaseModel):
     dealbreakers : list[str]
     experience_level : str
 
+class RubricWeights(BaseModel):
+    must_have_weight : float = Field(default = 0.70, description = "weight for must-have skills (0-1)")
+    nice_to_have_weight : float = Field(default = 0.30, description = "weight for nice to have skills (0-1)")
+    dealbreaker_penalty : int = Field(default = 25, description = "Points deducted per trait/triggerd dealbreaker")
+    
+
 class PlatformRecom(BaseModel):
     platform : str
     reason : str
@@ -20,19 +26,34 @@ class RolePackage(BaseModel):
 
 class SkillMatch(BaseModel):
     skill : str
+    tier : Literal["must-have", "nice_to_have"]
     status : Literal["matched", "partial", "missing"]
     evidence_quote : str = Field(
         description="Short verbatim quote from the resume, or empty string if missing"
     )
+    quote_verified : bool = Field(
+        default = False,
+        description = "Computed Deterministicaly in Python after LLM response",
+    
+    )
 
 class CandidateEvaluation(BaseModel):
-    candidate_name : str
-    overall_score : int = Field(description = "Score from 0 to 100")
-    verdict: Literal["Strong Interview", "Human Review", 'Low Fit']
-    one_line_summary : str
-    skill_breakdown : list[SkillMatch]
-    key_gaps : list[str]
-    interview_questions : list[str] = Field(
-        description = "3 targeted quesstions probing missing skills or vague claims"
+    candidate_name: str
+    overall_score: int = Field(default=0, description="Computed deterministically in Python (0-100)")
+    verdict: Literal["Strong Interview", "Human Review", "Low Fit"] = "Human Review"
+    one_line_summary: str
+    skill_breakdown: list[SkillMatch]
+    triggered_dealbreakers: list[str] = Field(
+        description="Dealbreakers from the rubric that this candidate clearly violates"
     )
-    outreach_email : str
+    red_flags: list[str] = Field(
+        description="E.g., keyword stuffing with no project evidence, vague claims, unexplained gaps"
+    )
+    key_gaps: list[str]
+    interview_questions: list[str] = Field(
+        description="3 targeted questions probing missing skills, red flags, or vague claims"
+    )
+    outreach_email: str = Field(description="Personalized interview invite email for strong/review fits")
+    rejection_email: str = Field(description="Polite, constructive rejection draft for low fits")
+    blind_mode_used: bool = False
+    unverified_quote_count: int = 0
