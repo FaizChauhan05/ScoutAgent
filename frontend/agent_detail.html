@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Detail — ScoutAgent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A63',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4EE',
+        'on-success-container': '#003733',
+        'warning': '#925200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#4D2800',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#231914',
+        'light-surface': '#FAFAF9',
+        'light-surface-dim': '#EAE7E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEDE9',
+        'light-surface-container-high': '#E7E4DF',
+        'light-surface-container-highest': '#DFDBD5',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#E7E4DF',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#7A6A60',
+        'light-outline-variant': '#D6CFC9',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1160px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/candidate-screening" class="flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            </span>
+            <span class="font-headline text-title-lg text-light-on-surface">ScoutAgent</span>
+          </a>
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="/candidate-screening" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors" ><span>Candidate Screening</span></a>
+            <a href="/role-portals" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors" ><span>Role &amp; Portals</span></a>
+            <a href="/agent-detail" class="py-5 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors" aria-current="page"><span>Agent Detail</span></a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">work_outline</span>
+            <span id="header-role-title" class="font-label text-label-md text-light-on-surface">Senior Backend Engineer</span>
+          </div>
+          <button id="upload-resumes-btn" type="button" onclick="window.location.href='/candidate-screening'" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg">Upload resumes</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-[1160px] mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/role-portals" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Role &amp; Portals</span>
+          </a>
+          <span class="text-light-outline-variant" aria-hidden="true">|</span>
+          <span class="font-mono text-label-sm text-light-secondary tabular-nums">AGENT: backend/agent.py · Status: Healthy</span>
+        </div>
+        <button id="rerun-telemetry-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface rounded border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+          <span class="font-label text-label-md">Refresh telemetry</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-sm border border-light-secondary">
+              <span id="badge-unverified" class="font-mono text-label-sm">0 unverified quotes</span>
+            </span>
+            <span class="font-mono text-label-sm text-light-outline">API v1.0.0 · /api/screen-batch</span>
+          </div>
+          <h1 class="font-display text-display-lg text-light-on-surface">ScoutAgent Pipeline Detail</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Inspect model routing, deterministic quote verification, PII blind-mode scrubbing, and structured output traces for the active screening run.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded">
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-outline">BATCH LATENCY</span>
+            <span id="stat-latency" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          </div>
+          <span class="h-8 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-outline">WORKERS</span>
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums">4 threads</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">Model Routing</h2>
+            <span class="font-mono text-label-sm text-light-secondary">temp 0.1</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Primary</span>
+              <span id="model-primary" class="font-mono text-mono-md text-light-on-surface">gemini-3.5-flash-lite</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Fallback (429/500/503)</span>
+              <span id="model-fallback" class="font-mono text-mono-md text-light-on-surface">gemini-2.5-flash</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Max Retries</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3 (2s / 4s / 6s)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">Deterministic Scoring</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Python</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Must-have / Nice-to-have</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">0.70 / 0.30</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Dealbreaker Penalty</span>
+              <span class="font-mono text-mono-md text-light-error tabular-nums">−25 pts</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Strong Interview Floor</span>
+              <span class="font-mono text-mono-md text-light-secondary tabular-nums">&gt;= 75 &amp; 0 flags</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">Blind Mode Scrubbing</h2>
+            <span class="font-mono text-label-sm text-light-outline">PII Guard</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Replaces emails, phone numbers, LinkedIn/GitHub URLs, graduation years (1980–2029), and top-line candidate name headers before LLM inference.
+          </p>
+        </article>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Execution Pipeline</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Every resume passes through four deterministic and structured-output stages.</p>
+          </div>
+          <span class="font-mono text-label-sm text-light-secondary">4 / 4 stages active</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="h-full p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-primary">STAGE 1 · PARSE</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">PDF &amp; Text Extract</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">PyMuPDF extracts raw resume text and strips empty uploads.</p>
+          </div>
+          <div class="h-full p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-primary">STAGE 2 · INFER</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Structured Rubric Eval</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Gemini emits CandidateEvaluation JSON with verbatim quotes.</p>
+          </div>
+          <div class="h-full p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-secondary">STAGE 3 · VERIFY</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Quote Substring Check</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Normalizes whitespace and downgrades unverified claims to missing.</p>
+          </div>
+          <div class="h-full p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-secondary">STAGE 4 · SCORE</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Weighted Verdict</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Computes 0–100 score, deducts dealbreakers, and sorts descending.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Run Trace &amp; Agent Contract</h2>
+        <div class="w-full">
+          <div role="tablist" aria-label="Agent detail sections" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+            <button role="tab" id="tab-trace" aria-selected="true" aria-controls="panel-trace" tabindex="0" data-agent-tab class="pb-gutter-sm border-b-2 border-light-primary text-light-primary transition-colors">
+              <span id="trace-tab-label" class="font-label text-label-lg">Batch Run Trace (0)</span>
+            </button>
+            <button role="tab" id="tab-prompt" aria-selected="false" aria-controls="panel-prompt" tabindex="-1" data-agent-tab class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              <span class="font-label text-label-lg">System Instruction</span>
+            </button>
+            <button role="tab" id="tab-schema" aria-selected="false" aria-controls="panel-schema" tabindex="-1" data-agent-tab class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              <span class="font-label text-label-lg">Output Schema</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="panel-trace" aria-labelledby="tab-trace" tabindex="0" class="pt-gutter-md">
+            <div id="trace-list" class="border border-light-outline-variant rounded divide-y divide-light-outline-variant">
+              <div class="p-gutter-md text-body-sm text-light-on-surface-variant">No batch runs recorded yet. Screen resumes on the Candidate Screening page to see live backend telemetry.</div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-prompt" aria-labelledby="tab-prompt" tabindex="0" hidden class="pt-gutter-md">
+            <pre class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">You are a strict, evidence-based HR recruiter agent. Evaluate the candidate resume ONLY against the provided RoleRubric.
+- Include EVERY skill from must_have_skills (tier='must_have') and nice_to_have_skills (tier='nice_to_have') in skill_breakdown.
+- For any skill marked 'matched' or 'partial', evidence_quote MUST be an EXACT, verbatim substring copied directly from the resume text. Do NOT paraphrase.
+- If a skill is only listed in a skills header with zero project/work usage, mark it 'partial' and add a note to red_flags (possible keyword stuffing).
+- If a skill has no evidence, mark it 'missing' and leave evidence_quote empty.
+- Draft 3 interview questions probing missing skills, red flags, or vague claims, plus a personalized outreach_email and a polite rejection_email.</pre>
+          </div>
+
+          <div role="tabpanel" id="panel-schema" aria-labelledby="tab-schema" tabindex="0" hidden class="pt-gutter-md">
+            <pre class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">CandidateEvaluation {
+  candidate_name: string
+  overall_score: int (0-100, computed in Python)
+  verdict: "Strong Interview" | "Human Review" | "Low Fit"
+  one_line_summary: string
+  skill_breakdown: SkillMatch[]  // skill, tier, status, evidence_quote, quote_verified
+  triggered_dealbreakers: string[]
+  red_flags: string[]
+  key_gaps: string[]
+  interview_questions: string[3]
+  outreach_email: string
+  rejection_email: string
+  blind_mode_used: bool
+  unverified_quote_count: int
+}</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var savedRubric = localStorage.getItem('scout_rubric');
+    if (savedRubric) {
+      try {
+        var r = JSON.parse(savedRubric);
+        var b = document.getElementById('header-role-title');
+        if (b && r.role_title) b.textContent = r.role_title;
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-agent-tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('[data-agent-tab]').forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.tabIndex = selected ? 0 : -1;
+          t.classList.toggle('border-light-primary', selected);
+          t.classList.toggle('text-light-primary', selected);
+          t.classList.toggle('border-transparent', !selected);
+          t.classList.toggle('text-light-on-surface-variant', !selected);
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !selected;
+        });
+      });
+    });
+
+    async function loadTelemetry() {
+      try {
+        var res = await fetch('/api/agent-telemetry');
+        if (!res.ok) return;
+        var data = await res.json();
+        if (data.primary_model) document.getElementById('model-primary').textContent = data.primary_model;
+        if (data.fallback_model) document.getElementById('model-fallback').textContent = data.fallback_model;
+
+        var latestBatch = (data.recent_runs || []).find(function (r) { return r.action === 'evaluate_batch'; });
+        if (!latestBatch) return;
+
+        document.getElementById('stat-latency').textContent = (latestBatch.duration_ms / 1000).toFixed(1) + 's';
+        document.getElementById('badge-unverified').textContent =
+          latestBatch.unverified_quotes + ' unverified quote' + (latestBatch.unverified_quotes === 1 ? '' : 's');
+        document.getElementById('trace-tab-label').textContent =
+          'Batch Run Trace (' + latestBatch.candidates.length + ')';
+
+        document.getElementById('trace-list').innerHTML = latestBatch.candidates.map(function (c, i) {
+          var bg = i % 2 === 0 ? 'bg-light-surface-container-low' : 'bg-light-surface-container-lowest';
+          var badgeCls = c.verdict === 'Strong Interview'
+            ? 'bg-success-container text-on-success-container border-light-secondary'
+            : c.verdict === 'Human Review'
+            ? 'bg-warning-container text-on-warning-container border-warning'
+            : 'bg-light-error-container text-light-on-error-container border-light-error';
+          var scoreCls = c.verdict === 'Strong Interview' ? 'text-light-secondary' : c.verdict === 'Human Review' ? 'text-warning' : 'text-light-error';
+          return '<div class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md ' + bg + '">' +
+            '<div class="flex items-center gap-gutter-md">' +
+            '<span class="font-mono text-mono-md text-light-on-surface">' + c.name + '</span>' +
+            '<span class="px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm ' + badgeCls + '">' + c.verdict + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-lg font-mono text-label-sm text-light-on-surface-variant tabular-nums">' +
+            '<span>' + c.unverified_quotes + ' unverified</span>' +
+            '<span>' + c.dealbreakers + ' dealbreaker(s)</span>' +
+            '<span class="' + scoreCls + '">' + c.score + ' / 100</span>' +
+            '</div></div>';
+        }).join('');
+      } catch (e) {}
+    }
+
+    loadTelemetry();
+    document.getElementById('rerun-telemetry-btn').addEventListener('click', loadTelemetry);
+  </script>
+</body>
+</html>

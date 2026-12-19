@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role &amp; Portals — ScoutAgent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A63',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4EE',
+        'on-success-container': '#003733',
+        'warning': '#925200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#4D2800',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#231914',
+        'light-surface': '#FAFAF9',
+        'light-surface-dim': '#EAE7E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEDE9',
+        'light-surface-container-high': '#E7E4DF',
+        'light-surface-container-highest': '#DFDBD5',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#E7E4DF',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#7A6A60',
+        'light-outline-variant': '#D6CFC9',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1160px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/candidate-screening" class="flex items-center gap-gutter-sm text-light-on-surface">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+            </span>
+            <span class="font-headline text-title-lg text-light-on-surface">ScoutAgent</span>
+          </a>
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+            <a href="/candidate-screening" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors" ><span>Candidate Screening</span></a>
+            <a href="/role-portals" class="py-5 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors" aria-current="page"><span>Role &amp; Portals</span></a>
+            <a href="/agent-detail" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors" ><span>Agent Detail</span></a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">work_outline</span>
+            <span id="header-role-title" class="font-label text-label-md text-light-on-surface">Senior Backend Engineer</span>
+          </div>
+          <button id="upload-resumes-btn" type="button" onclick="window.location.href='/candidate-screening'" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg">Upload resumes</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 w-full max-w-[1160px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg text-light-on-surface">Role Rubric &amp; Job Portals</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+          Paste a raw job description to extract a weighted screening rubric, discover the highest-signal job portals to post on, and copy ready-to-publish listings.
+        </p>
+      </div>
+
+      <section aria-labelledby="jd-input-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="jd-input-heading" class="font-headline text-headline-md text-light-on-surface">1. Job Description Input</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">ScoutAgent extracts must-have skills, dealbreakers, and portal recommendations from your raw JD.</p>
+          </div>
+          <button id="build-role-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors disabled:opacity-60">
+            <span id="build-role-label" class="font-label text-label-lg">Build role package</span>
+          </button>
+        </div>
+        <label for="jd-textarea" class="sr-only">Job Description Text</label>
+        <textarea id="jd-textarea" rows="5" class="w-full p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">We are looking for a Senior Backend Engineer (5+ years) to own our Python 3.12 / FastAPI ingestion services and deterministic LLM evaluation pipelines. Must have strong PostgreSQL query tuning and production Kubernetes experience. Candidates with less than 2 years of production Python backend experience will not be considered. Nice to have: PyMuPDF document parsing and ThreadPoolExecutor concurrency.</textarea>
+      </section>
+
+      <section aria-labelledby="portals-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="portals-heading" class="font-headline text-headline-md text-light-on-surface">2. Best Job Portals for This JD</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Ranked by candidate signal for the extracted role.</p>
+          </div>
+          <span id="portals-count" class="font-mono text-label-sm text-light-secondary">4 platforms recommended</span>
+        </div>
+        <div id="portals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-baseline justify-between gap-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface">Wellfound (AngelList)</h3>
+              <span class="font-mono text-label-sm text-light-secondary">#1 Best Fit</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant">Highest density of senior Python &amp; FastAPI engineers actively seeking AI-native backend teams.</p>
+          </article>
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-baseline justify-between gap-gutter-md">
+              <h3 class="font-title text-title-lg text-light-on-surface">YC Work at a Startup</h3>
+              <span class="font-mono text-label-sm text-light-secondary">#2 High Signal</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant">Strong inbound from builders with production LLM evaluation and structured-output experience.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="rubric-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="rubric-heading" class="font-headline text-headline-md text-light-on-surface">3. Extracted Role Rubric &amp; Weights</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Deterministic scoring weights applied to every screened candidate.</p>
+          </div>
+          <span id="rubric-exp-level" class="font-mono text-label-sm text-light-on-surface-variant">Experience Level: Senior (5+ yrs)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-light-secondary">MUST-HAVE SKILLS</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">70% weight</span>
+            </div>
+            <ul id="list-must-have" class="flex flex-wrap gap-gutter-xs">
+              <li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">Python 3.12 &amp; FastAPI</li>
+              <li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">Structured LLM Evals</li>
+              <li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">PostgreSQL Tuning</li>
+              <li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">Kubernetes Operators</li>
+            </ul>
+          </div>
+          <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-warning">NICE-TO-HAVE SKILLS</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">30% weight</span>
+            </div>
+            <ul id="list-nice-have" class="flex flex-wrap gap-gutter-xs">
+              <li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">PyMuPDF Parsing</li>
+              <li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">Concurrent Batching</li>
+            </ul>
+          </div>
+          <div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-light-error">DEALBREAKERS</span>
+              <span class="font-mono text-mono-md text-light-error tabular-nums">−25 pts each</span>
+            </div>
+            <ul id="list-dealbreakers" class="flex flex-wrap gap-gutter-xs">
+              <li class="px-gutter-sm py-0.5 bg-light-error-container border border-light-error rounded-sm font-body text-body-sm text-light-on-error-container">&lt; 2 yrs production Python</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="posts-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="posts-heading" class="font-headline text-headline-md text-light-on-surface">4. Ready-to-Publish Job Posts</h2>
+          <button id="copy-post-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface rounded border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span id="copy-post-label" class="font-label text-label-md">Copy active post</span>
+          </button>
+        </div>
+        <div class="w-full">
+          <div role="tablist" aria-label="Job post formats" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+            <button role="tab" id="tab-linkedin" aria-selected="true" aria-controls="panel-linkedin" tabindex="0" data-post-tab class="inline-flex items-center gap-gutter-xs pb-gutter-sm border-b-2 border-light-primary text-light-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              <span class="font-label text-label-lg">LinkedIn Post</span>
+            </button>
+            <button role="tab" id="tab-concise" aria-selected="false" aria-controls="panel-concise" tabindex="-1" data-post-tab class="inline-flex items-center gap-gutter-xs pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">article</span>
+              <span class="font-label text-label-lg">Concise Job Post</span>
+            </button>
+          </div>
+          <div role="tabpanel" id="panel-linkedin" aria-labelledby="tab-linkedin" tabindex="0" class="pt-gutter-md">
+            <div id="linkedin-post-text" class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-md text-light-on-surface whitespace-pre-line max-w-prose">Paste a JD and click Build role package to generate your tailored LinkedIn post.</div>
+          </div>
+          <div role="tabpanel" id="panel-concise" aria-labelledby="tab-concise" tabindex="0" hidden class="pt-gutter-md">
+            <div id="concise-post-text" class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-md text-light-on-surface whitespace-pre-line max-w-prose">Paste a JD and click Build role package to generate your concise job-board post.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-post-tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('[data-post-tab]').forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.tabIndex = selected ? 0 : -1;
+          t.classList.toggle('border-light-primary', selected);
+          t.classList.toggle('text-light-primary', selected);
+          t.classList.toggle('border-transparent', !selected);
+          t.classList.toggle('text-light-on-surface-variant', !selected);
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !selected;
+        });
+      });
+    });
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderRolePackage(data) {
+      localStorage.setItem('scout_rubric', JSON.stringify(data.rubric));
+      localStorage.setItem('scout_role_package', JSON.stringify(data));
+
+      var badge = document.getElementById('header-role-title');
+      if (badge) badge.textContent = data.rubric.role_title;
+
+      var expEl = document.getElementById('rubric-exp-level');
+      if (expEl) expEl.textContent = 'Experience Level: ' + data.rubric.experience_level;
+
+      var pGrid = document.getElementById('portals-grid');
+      if (pGrid && data.recommended_platforms) {
+        pGrid.innerHTML = data.recommended_platforms.map(function (p, i) {
+          return '<article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">' +
+            '<header class="flex items-baseline justify-between gap-gutter-md">' +
+            '<h3 class="font-title text-title-lg text-light-on-surface">' + esc(p.platform) + '</h3>' +
+            '<span class="font-mono text-label-sm text-light-secondary">#' + (i + 1) + ' Fit</span>' +
+            '</header>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant">' + esc(p.reason) + '</p>' +
+            '</article>';
+        }).join('');
+      }
+      var pCount = document.getElementById('portals-count');
+      if (pCount && data.recommended_platforms) pCount.textContent = data.recommended_platforms.length + ' platforms recommended';
+
+      var mustEl = document.getElementById('list-must-have');
+      if (mustEl) mustEl.innerHTML = data.rubric.must_have_skills.map(function (s) {
+        return '<li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">' + esc(s) + '</li>';
+      }).join('');
+
+      var niceEl = document.getElementById('list-nice-have');
+      if (niceEl) niceEl.innerHTML = data.rubric.nice_to_have_skills.map(function (s) {
+        return '<li class="px-gutter-sm py-0.5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-body text-body-sm text-light-on-surface">' + esc(s) + '</li>';
+      }).join('');
+
+      var dbEl = document.getElementById('list-dealbreakers');
+      if (dbEl) dbEl.innerHTML = data.rubric.dealbreakers.map(function (d) {
+        return '<li class="px-gutter-sm py-0.5 bg-light-error-container border border-light-error rounded-sm font-body text-body-sm text-light-on-error-container">' + esc(d) + '</li>';
+      }).join('');
+
+      var liBox = document.getElementById('linkedin-post-text');
+      if (liBox) liBox.textContent = data.linkedin_post || '';
+      var coBox = document.getElementById('concise-post-text');
+      if (coBox) coBox.textContent = data.concise_job_board_post || data.concise_job_post || '';
+    }
+
+    var savedPkg = localStorage.getItem('scout_role_package');
+    if (savedPkg) { try { renderRolePackage(JSON.parse(savedPkg)); } catch (e) {} }
+
+    document.getElementById('build-role-btn').addEventListener('click', async function () {
+      var jdText = document.getElementById('jd-textarea').value.trim();
+      if (!jdText) return alert('Paste a Job Description first.');
+      var btn = this;
+      var label = document.getElementById('build-role-label');
+      var orig = label.textContent;
+      btn.disabled = true;
+      label.textContent = 'Building...';
+      try {
+        var res = await fetch('/api/role-package', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jd_text: jdText }),
+        });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Request failed');
+        renderRolePackage(await res.json());
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        label.textContent = orig;
+      }
+    });
+
+    document.getElementById('copy-post-btn').addEventListener('click', function () {
+      var activePanel = document.querySelector('section[aria-labelledby="posts-heading"] [role="tabpanel"]:not([hidden]) > div');
+      if (activePanel) {
+        navigator.clipboard.writeText(activePanel.textContent.trim());
+        var label = document.getElementById('copy-post-label');
+        var orig = label.textContent;
+        label.textContent = 'Copied!';
+        setTimeout(function () { label.textContent = orig; }, 1400);
+      }
+    });
+  </script>
+</body>
+</html>
