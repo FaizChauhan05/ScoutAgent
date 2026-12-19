@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Detail — ScoutAgent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A63',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4EE',
+        'on-success-container': '#003733',
+        'warning': '#925200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#4D2800',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#231914',
+        'light-surface': '#FAFAF9',
+        'light-surface-dim': '#EAE7E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEDE9',
+        'light-surface-container-high': '#E7E4DF',
+        'light-surface-container-highest': '#DFDBD5',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#E7E4DF',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#7A6A60',
+        'light-outline-variant': '#D6CFC9',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+      },
+      borderRadius: { 'sm': '2px', 'DEFAULT': '4px', 'md': '6px', 'lg': '8px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '40px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Instrument Sans"', 'sans-serif'], 'label': ['"Instrument Sans"', 'sans-serif'], 'mono': ['"Red Hat Mono"', 'monospace'] },
+      fontSize: { 'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }], 'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }], 'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }], 'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }], 'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }], 'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }], 'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }], 'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }] },
+      transitionDuration: { 'state-change': '100ms', 'surface-enter': '180ms', 'surface-exit': '120ms' },
+      transitionDelay: { 'state-change': '0ms', 'surface-enter': '0ms', 'surface-exit': '0ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface">
+
+    <!-- Retractable Left Sidebar (230px expanded / 68px collapsed) -->
+    <aside id="app-sidebar" data-collapsed="false" class="w-[230px] shrink-0 min-h-screen h-screen sticky top-0 self-start bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col p-gutter-md transition-[width] duration-150">
+      <div class="flex flex-col gap-gutter-lg">
+        <div id="sidebar-header" class="flex items-center justify-between gap-gutter-sm">
+          <a href="/dashboard" title="ScoutAgent" class="flex items-center gap-gutter-sm px-gutter-xs text-light-on-surface min-w-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_search</span>
+            </span>
+            <span data-sidebar-label class="font-headline text-title-lg text-light-on-surface truncate">ScoutAgent</span>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary workflow" class="flex flex-col gap-gutter-xs">
+          <a href="/dashboard" data-nav-base="/dashboard" title="Dashboard" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">1.</span>
+            <span data-sidebar-label>Dashboard</span>
+          </a>
+          <a href="/projects" data-nav-base="/projects" title="Projects" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">2.</span>
+            <span data-sidebar-label>Projects</span>
+          </a>
+          <a href="/role-portals" data-nav-base="/role-portals" title="Role &amp; Portals" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">work_outline</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">3.</span>
+            <span data-sidebar-label>Role &amp; Portals</span>
+          </a>
+          <a href="/candidate-pipeline" data-nav-base="/candidate-pipeline" title="Candidate Pipeline" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">4.</span>
+            <span data-sidebar-label>Candidate Pipeline</span>
+          </a>
+          <a href="/leaderboard-compare" data-nav-base="/leaderboard-compare" title="Leaderboard &amp; Compare" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">leaderboard</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">5.</span>
+            <span data-sidebar-label>Leaderboard &amp; Compare</span>
+          </a>
+          <a href="/agent-detail" data-nav-base="/agent-detail" aria-current="page" title="Agent Detail" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smart_toy</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-primary">6.</span>
+            <span data-sidebar-label>Agent Detail</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Single-Column Flow -->
+    <main class="flex-1 min-w-0 max-w-[1120px] p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Hero Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="badge-unverified" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-sm border border-light-secondary font-mono text-label-sm">0 unverified quotes</span>
+            <span id="api-version-badge" class="font-mono text-label-sm text-light-outline">API v3.0.0 · /api/roles/{id}/screen</span>
+          </div>
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance">ScoutAgent Pipeline Detail</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Inspect model routing, deterministic quote verification, and structured output traces for the active screening run.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-outline">LAST LATENCY</span>
+            <span id="stat-latency" class="font-headline text-headline-md text-light-on-surface tabular-nums">—</span>
+          </div>
+          <span class="h-8 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-outline">DEALBREAKERS</span>
+            <span id="stat-dealbreakers" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+          </div>
+          <button id="refresh-telemetry-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface rounded border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 1: Model Routing & Deterministic Rules -->
+      <section aria-labelledby="config-heading" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest">
+        <article class="p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="config-heading" class="font-title text-title-lg text-light-on-surface">Model Routing</h2>
+            <span class="font-mono text-label-sm text-light-secondary">temp 0.1</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Active Model</span>
+              <span id="model-primary" class="font-mono text-mono-md text-light-on-surface">gemini-3.5-flash-lite</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Execution Mode</span>
+              <span class="font-mono text-mono-md text-light-on-surface">BackgroundTasks (202)</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Max Retries (429/5xx)</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3 (2s / 4s / 6s)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">Deterministic Scoring</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Python</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Must-have / Nice-to-have</span>
+              <span id="weights-label" class="font-mono text-mono-md text-light-on-surface tabular-nums">0.70 / 0.30</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Dealbreaker Penalty</span>
+              <span id="penalty-label" class="font-mono text-mono-md text-light-error tabular-nums">−25 pts</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-sm">
+              <span class="text-light-on-surface-variant">Strong Interview Floor</span>
+              <span class="font-mono text-mono-md text-light-secondary tabular-nums">&gt;= 75 &amp; 0 dealbreakers</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">Quote Verification</h2>
+            <span class="font-mono text-label-sm text-light-outline">Verifier</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Normalizes whitespace and verifies every matched or partial evidence quote as an exact substring of the extracted resume text. Regex fallback extracts candidate emails.
+          </p>
+        </article>
+      </section>
+
+      <!-- Section 2: 4-Stage Pipeline Flow -->
+      <section aria-labelledby="pipeline-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="pipeline-heading" class="font-headline text-headline-md text-light-on-surface">Execution Pipeline</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Every resume passes through four deterministic and structured-output stages.</p>
+          </div>
+          <span class="font-mono text-label-sm text-light-secondary">4 / 4 stages active</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-primary">STAGE 1 · PARSE</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">PDF &amp; Text Extract</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">PyMuPDF extracts raw resume text and stores it for zero-reupload cross-role matching.</p>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-primary">STAGE 2 · INFER</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Structured Rubric Eval</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Gemini emits CandidateEvaluation JSON with verbatim quotes and experience bullets.</p>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-secondary">STAGE 3 · VERIFY</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Quote Substring Check</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Normalizes whitespace and downgrades unverified claims to missing.</p>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-light-secondary">STAGE 4 · SCORE</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Weighted Verdict</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Computes 0–100 score, deducts dealbreakers, persists to SQLite, and sorts descending.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Trace Log & Schema Inspector Tabs -->
+      <section aria-labelledby="inspector-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="inspector-heading" class="font-headline text-headline-md text-light-on-surface">Run Trace &amp; Agent Contract</h2>
+
+        <div class="w-full">
+          <div role="tablist" aria-label="Agent detail sections" class="flex items-center gap-gutter-lg border-b border-light-outline-variant">
+            <button role="tab" id="tab-trace" aria-selected="true" aria-controls="panel-trace" tabindex="0" data-agent-tab class="pb-gutter-sm border-b-2 border-light-primary text-light-primary transition-colors duration-state-change ease-state-change">
+              <span id="trace-tab-label" class="font-label text-label-lg">Run Trace (0)</span>
+            </button>
+            <button role="tab" id="tab-prompt" aria-selected="false" aria-controls="panel-prompt" tabindex="-1" data-agent-tab class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg">System Instruction</span>
+            </button>
+            <button role="tab" id="tab-schema" aria-selected="false" aria-controls="panel-schema" tabindex="-1" data-agent-tab class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg">Output Schema</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="panel-trace" aria-labelledby="tab-trace" tabindex="0" class="pt-gutter-md">
+            <div id="trace-list" class="border-y border-light-outline-variant divide-y divide-light-outline-variant bg-light-surface-container-lowest">
+              <div class="px-gutter-md py-gutter-md font-body text-body-sm text-light-on-surface-variant">No live LLM runs recorded in this server session yet. Build a role package or screen resumes on Candidate Pipeline to populate traces.</div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-prompt" aria-labelledby="tab-prompt" tabindex="0" hidden class="pt-gutter-md">
+            <pre class="pl-gutter-md border-l-2 border-light-outline-variant font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">You are a strict, evidence-based HR recruiter agent. Evaluate the candidate resume ONLY against the provided RoleRubric.
+- Extract candidate_name and candidate_email (exact email from resume, or empty string if missing).
+- Write past_experience_summary: 2-4 crisp bullet points summarizing past roles/companies/projects, tenure, and concrete outcomes.
+- Include EVERY skill from must_have_skills (tier='must_have') and nice_to_have_skills (tier='nice_to_have') in skill_breakdown.
+- For any skill marked 'matched' or 'partial', evidence_quote MUST be an EXACT, verbatim substring copied directly from the resume text. Do NOT paraphrase.
+- If a skill is only listed in a skills header with zero project/work usage, mark it 'partial' and add a note to red_flags (possible keyword stuffing).
+- If a skill has no evidence, mark it 'missing' and leave evidence_quote empty.
+- List any dealbreakers from the rubric that are clearly violated in triggered_dealbreakers.
+- Do NOT worry about computing overall_score; it will be calculated deterministically in Python.
+- Draft 3 interview questions probing missing skills, red flags, or vague claims, plus a personalized outreach_email and a polite rejection_email.</pre>
+          </div>
+
+          <div role="tabpanel" id="panel-schema" aria-labelledby="tab-schema" tabindex="0" hidden class="pt-gutter-md">
+            <pre class="pl-gutter-md border-l-2 border-light-outline-variant font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">CandidateEvaluation {
+  candidate_name: string
+  candidate_email: string        // regex fallback in Python if empty
+  overall_score: int (0-100)     // deterministic Python formula
+  verdict: "Strong Interview" | "Human Review" | "Low Fit"
+  one_line_summary: string
+  past_experience_summary: string[]
+  skill_breakdown: SkillMatch[]  // skill, tier, status, evidence_quote, quote_verified
+  triggered_dealbreakers: string[]
+  red_flags: string[]
+  key_gaps: string[]
+  interview_questions: string[3]
+  outreach_email: string
+  rejection_email: string
+  unverified_quote_count: int
+}</pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // Sidebar toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+      var sidebarHeader = document.getElementById('sidebar-header');
+      if (sidebar && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var next = sidebar.getAttribute('data-collapsed') !== 'true';
+          sidebar.setAttribute('data-collapsed', String(next));
+          sidebar.classList.toggle('w-[230px]', !next);
+          sidebar.classList.toggle('w-[68px]', next);
+          sidebar.classList.toggle('p-gutter-md', !next);
+          sidebar.classList.toggle('p-gutter-sm', next);
+          if (sidebarHeader) {
+            sidebarHeader.classList.toggle('justify-between', !next);
+            sidebarHeader.classList.toggle('flex-col', next);
+            sidebarHeader.classList.toggle('items-center', next);
+          }
+          sidebar.querySelectorAll('[data-sidebar-label]').forEach(function (el) { el.classList.toggle('hidden', next); });
+          sidebar.querySelectorAll('.sidebar-nav-link').forEach(function (link) {
+            link.classList.toggle('justify-center', next);
+            link.classList.toggle('px-gutter-sm', !next);
+            link.classList.toggle('px-0', next);
+          });
+          if (toggleIcon) toggleIcon.textContent = next ? 'chevron_right' : 'chevron_left';
+          toggleBtn.setAttribute('aria-expanded', String(!next));
+          toggleBtn.setAttribute('aria-label', next ? 'Expand sidebar' : 'Collapse sidebar');
+        });
+      }
+
+      function syncSidebarLinks(roleId) {
+        document.querySelectorAll('[data-nav-base]').forEach(function (a) {
+          var base = a.getAttribute('data-nav-base');
+          a.setAttribute('href', roleId ? base + '?role_id=' + encodeURIComponent(roleId) : base);
+        });
+      }
+      async function loadSidebarRoles() {
+        try {
+          var res = await fetch('/api/roles');
+          if (!res.ok) return;
+          var roles = await res.json();
+          if (!roles.length) {
+            localStorage.removeItem('scout_active_role_id');
+            syncSidebarLinks(null);
+            return;
+          }
+          var params = new URLSearchParams(window.location.search);
+          var target = params.get('role_id') || localStorage.getItem('scout_active_role_id');
+          var activeId = (target && roles.some(function (r) { return String(r.id) === target; })) ? Number(target) : roles[0].id;
+          localStorage.setItem('scout_active_role_id', String(activeId));
+          syncSidebarLinks(activeId);
+        } catch (e) {}
+      }
+
+      // Tabs
+      document.querySelectorAll('[data-agent-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('[data-agent-tab]').forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.tabIndex = selected ? 0 : -1;
+            t.classList.toggle('border-light-primary', selected);
+            t.classList.toggle('text-light-primary', selected);
+            t.classList.toggle('border-transparent', !selected);
+            t.classList.toggle('text-light-on-surface-variant', !selected);
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) {
+              panel.hidden = !selected;
+              if (selected) {
+                panel.classList.remove('tab-panel-fade');
+                void panel.offsetWidth;
+                panel.classList.add('tab-panel-fade');
+              }
+            }
+          });
+        });
+      });
+
+      async function loadTelemetry() {
+        try {
+          var res = await fetch('/api/agent-telemetry');
+          if (!res.ok) return;
+          var data = await res.json();
+          if (data.primary_model) document.getElementById('model-primary').textContent = data.primary_model;
+          if (data.api_version) document.getElementById('api-version-badge').textContent = 'API v' + data.api_version + ' · /api/roles/{id}/screen';
+          if (data.must_have_weight !== undefined && data.nice_to_have_weight !== undefined) {
+            document.getElementById('weights-label').textContent = data.must_have_weight.toFixed(2) + ' / ' + data.nice_to_have_weight.toFixed(2);
+          }
+          if (data.dealbreaker_penalty !== undefined) {
+            document.getElementById('penalty-label').textContent = '−' + data.dealbreaker_penalty + ' pts';
+          }
+
+          var runs = data.recent_runs || [];
+          document.getElementById('trace-tab-label').textContent = 'Run Trace (' + runs.length + ')';
+          if (!runs.length) return;
+
+          var totalUnv = runs.reduce(function (s, r) { return s + (r.unverified_quotes || 0); }, 0);
+          var totalDb = runs.reduce(function (s, r) { return s + (r.dealbreakers_triggered || 0); }, 0);
+          var latest = runs[0];
+          document.getElementById('stat-latency').textContent = (latest.duration_ms / 1000).toFixed(1) + 's';
+          document.getElementById('stat-dealbreakers').textContent = String(totalDb);
+
+          var badgeEl = document.getElementById('badge-unverified');
+          badgeEl.textContent = totalUnv + ' unverified quote' + (totalUnv === 1 ? '' : 's');
+          if (totalUnv > 0) {
+            badgeEl.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-warning-container text-on-warning-container rounded-sm border border-warning font-mono text-label-sm';
+          } else {
+            badgeEl.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-sm border border-light-secondary font-mono text-label-sm';
+          }
+
+          document.getElementById('trace-list').innerHTML = runs.map(function (r) {
+            var secs = (r.duration_ms / 1000).toFixed(1) + 's';
+            if (r.action === 'evaluate_batch' && r.candidates && r.candidates.length) {
+              var c = r.candidates[0];
+              var badgeCls = c.verdict === 'Strong Interview'
+                ? 'bg-success-container text-on-success-container border-light-secondary'
+                : (c.verdict === 'Human Review' ? 'bg-warning-container text-on-warning-container border-warning' : 'bg-light-error-container text-light-on-error-container border-light-error');
+              var scoreCls = c.verdict === 'Strong Interview' ? 'text-light-secondary' : (c.verdict === 'Human Review' ? 'text-warning' : 'text-light-error');
+              return '<div class="px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">' +
+                '<div class="flex items-center gap-gutter-md">' +
+                  '<span class="font-mono text-mono-md text-light-on-surface">' + esc(c.name) + '</span>' +
+                  '<span class="px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm ' + badgeCls + '">' + esc(c.verdict) + '</span>' +
+                  '<span class="font-mono text-label-sm text-light-outline">' + esc(r.role_title || '') + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-gutter-lg font-mono text-label-sm text-light-on-surface-variant tabular-nums">' +
+                  '<span>' + c.unverified_quotes + ' unverified</span>' +
+                  '<span>' + c.dealbreakers + ' dealbreaker' + (c.dealbreakers === 1 ? '' : 's') + '</span>' +
+                  '<span>' + secs + '</span>' +
+                  '<span class="' + scoreCls + '">' + c.score + ' / 100</span>' +
+                '</div>' +
+              '</div>';
+            }
+            return '<div class="px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md">' +
+                '<span class="font-mono text-mono-md text-light-on-surface">' + esc(r.action) + '</span>' +
+                '<span class="px-gutter-sm py-0.5 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-mono text-label-sm text-light-on-surface-variant">' + esc(r.role_title || '') + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-lg font-mono text-label-sm text-light-on-surface-variant tabular-nums">' +
+                '<span>' + (r.must_have_count || 0) + ' must-have</span>' +
+                '<span>' + (r.platform_count || 0) + ' portals</span>' +
+                '<span>' + secs + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        } catch (e) {}
+      }
+
+      document.getElementById('refresh-telemetry-btn').addEventListener('click', loadTelemetry);
+      loadSidebarRoles();
+      loadTelemetry();
+    })();
+  </script>
+</body>
+</html>

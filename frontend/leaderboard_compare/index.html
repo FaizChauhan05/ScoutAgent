@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard &amp; Compare — ScoutAgent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A63',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4EE',
+        'on-success-container': '#003733',
+        'warning': '#925200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#4D2800',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#231914',
+        'light-surface': '#FAFAF9',
+        'light-surface-dim': '#EAE7E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEDE9',
+        'light-surface-container-high': '#E7E4DF',
+        'light-surface-container-highest': '#DFDBD5',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#E7E4DF',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#7A6A60',
+        'light-outline-variant': '#D6CFC9',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+      },
+      borderRadius: { 'sm': '2px', 'DEFAULT': '4px', 'md': '6px', 'lg': '8px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '40px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Instrument Sans"', 'sans-serif'], 'label': ['"Instrument Sans"', 'sans-serif'], 'mono': ['"Red Hat Mono"', 'monospace'] },
+      fontSize: { 'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }], 'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }], 'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }], 'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }], 'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }], 'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }], 'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }], 'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }] },
+      transitionDuration: { 'state-change': '100ms', 'surface-enter': '180ms', 'surface-exit': '120ms' },
+      transitionDelay: { 'state-change': '0ms', 'surface-enter': '0ms', 'surface-exit': '0ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface">
+
+    <!-- Retractable Left Sidebar (230px expanded / 68px collapsed) -->
+    <aside id="app-sidebar" data-collapsed="false" class="w-[230px] shrink-0 min-h-screen h-screen sticky top-0 self-start bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col p-gutter-md transition-[width] duration-150">
+      <div class="flex flex-col gap-gutter-lg">
+        <div id="sidebar-header" class="flex items-center justify-between gap-gutter-sm">
+          <a href="/dashboard" title="ScoutAgent" class="flex items-center gap-gutter-sm px-gutter-xs text-light-on-surface min-w-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_search</span>
+            </span>
+            <span data-sidebar-label class="font-headline text-title-lg text-light-on-surface truncate">ScoutAgent</span>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary workflow" class="flex flex-col gap-gutter-xs">
+          <a href="/dashboard" data-nav-base="/dashboard" title="Dashboard" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">1.</span>
+            <span data-sidebar-label>Dashboard</span>
+          </a>
+          <a href="/projects" data-nav-base="/projects" title="Projects" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">2.</span>
+            <span data-sidebar-label>Projects</span>
+          </a>
+          <a href="/role-portals" data-nav-base="/role-portals" title="Role &amp; Portals" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">work_outline</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">3.</span>
+            <span data-sidebar-label>Role &amp; Portals</span>
+          </a>
+          <a href="/candidate-pipeline" data-nav-base="/candidate-pipeline" title="Candidate Pipeline" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">4.</span>
+            <span data-sidebar-label>Candidate Pipeline</span>
+          </a>
+          <a href="/leaderboard-compare" data-nav-base="/leaderboard-compare" aria-current="page" title="Leaderboard &amp; Compare" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">leaderboard</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-primary">5.</span>
+            <span data-sidebar-label>Leaderboard &amp; Compare</span>
+          </a>
+          <a href="/agent-detail" data-nav-base="/agent-detail" title="Agent Detail" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smart_toy</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">6.</span>
+            <span data-sidebar-label>Agent Detail</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg max-w-[1120px]">
+
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Leaderboard &amp; Compare</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <label for="role-select" class="font-mono text-label-sm text-light-on-surface-variant whitespace-nowrap">Job Role</label>
+          <select id="role-select" aria-label="Select job role" class="pl-gutter-sm pr-9 py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0 min-w-[200px]">
+            <option value="">No roles yet</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Top Section: AI Top Choice Leaderboard -->
+      <section aria-labelledby="leaderboard-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="leaderboard-heading" class="font-title text-title-lg text-light-on-surface">AI Top Choice Leaderboard</h2>
+          <span id="leaderboard-role-badge" class="font-mono text-label-sm text-light-secondary">Select a role to rank candidates</span>
+        </div>
+
+        <div class="overflow-x-auto border-y border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
+                <th class="px-gutter-md py-gutter-sm font-medium w-10">Pick</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Rank</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Name</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Score</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Must-Haves</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Nice-to-Haves</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Dealbreakers</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Stage</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-light-outline-variant font-body text-body-md">
+              <tr><td colspan="8" class="px-gutter-md py-gutter-md text-light-on-surface-variant">No screened candidates yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Section: Side-by-Side Comparison Matrix -->
+      <section aria-labelledby="matrix-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="matrix-heading" class="font-title text-title-lg text-light-on-surface">Side-by-Side Comparison Matrix</h2>
+          <span id="compare-count-label" class="font-mono text-label-sm text-light-outline">Select 2–3 candidates above</span>
+        </div>
+        <div id="comparison-matrix" class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest">
+          <div class="col-span-full p-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">Select candidates from the leaderboard above to compare side by side.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Schedule Interview Modal -->
+  <div id="schedule-modal" hidden class="modal-backdrop fixed inset-0 z-50 bg-light-on-surface/30 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="sched-modal-title" class="modal-dialog w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <div>
+          <h2 id="sched-modal-title" class="font-headline text-headline-md text-light-on-surface">Schedule Interview</h2>
+          <p id="sched-candidate-subtitle" class="font-mono text-label-sm text-light-outline"></p>
+        </div>
+        <button id="sched-close-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="schedule-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-datetime" class="font-mono text-label-sm text-light-on-surface-variant">DATE &amp; TIME</label>
+          <input id="sched-datetime" type="datetime-local" required class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:ring-0" />
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-duration" class="font-mono text-label-sm text-light-on-surface-variant">DURATION</label>
+          <select id="sched-duration" class="w-full pl-gutter-sm pr-9 py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+            <option value="30">30 minutes</option>
+            <option value="45" selected>45 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-link" class="font-mono text-label-sm text-light-on-surface-variant">MEETING LINK / LOCATION (OPTIONAL)</label>
+          <input id="sched-link" type="text" placeholder="https://meet.google.com/... or Office Room B" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0" />
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="sched-notes" class="font-mono text-label-sm text-light-on-surface-variant">NOTES (OPTIONAL)</label>
+          <textarea id="sched-notes" rows="2" placeholder="Panel members, prep topics..." class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button id="sched-cancel-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Cancel</button>
+          <button id="sched-submit-btn" type="submit" class="px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Save &amp; Confirm Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STAGES = ['New', 'Shortlisted', 'Interview Scheduled', 'Rejected'];
+      var roles = [];
+      var activeRoleId = null;
+      var candidates = [];
+      var selectedIds = [];
+      var schedTargetEvalId = null;
+      var schedPreviousStage = null;
+      var schedRevertSelect = null;
+
+      function minDelay(promise, ms) {
+        return Promise.all([
+          promise,
+          new Promise(function (resolve) { setTimeout(resolve, ms); })
+        ]).then(function (arr) { return arr[0]; });
+      }
+
+      function formatInterviewTime(iso) {
+        if (!iso) return '';
+        var dt = new Date(iso);
+        if (isNaN(dt.getTime())) return iso;
+        return dt.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      }
+
+      function showCompareSkeletons() {
+        var tr = '<tr>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-4 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-6 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-36 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-8 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-10 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-10 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-6 h-4 skeleton"></span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span class="inline-block w-20 h-4 skeleton"></span></td></tr>';
+        document.getElementById('leaderboard-tbody').innerHTML = tr + tr + tr;
+        var col = '<div class="p-gutter-md flex flex-col gap-gutter-md"><div class="flex justify-between"><span class="w-32 h-5 skeleton"></span><span class="w-16 h-5 skeleton"></span></div><span class="w-full h-3 skeleton"></span><span class="w-4/5 h-3 skeleton"></span><div class="flex flex-col gap-2 pt-2"><span class="w-full h-5 skeleton"></span><span class="w-full h-5 skeleton"></span><span class="w-full h-5 skeleton"></span></div></div>';
+        var matrix = document.getElementById('comparison-matrix');
+        matrix.className = 'grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest';
+        matrix.innerHTML = col + col + col;
+      }
+
+      function openScheduleModal(evalId, prevStage, selectEl) {
+        var c = candidates.find(function (x) { return x.id === evalId; });
+        if (!c) return;
+        schedTargetEvalId = evalId;
+        schedPreviousStage = prevStage || (c.recruiter_stage || 'New');
+        schedRevertSelect = selectEl || null;
+        document.getElementById('sched-candidate-subtitle').textContent = (c.candidate_name || c.filename) + ' · ' + (getActiveRole() ? getActiveRole().role_title : '');
+        var defaultDt = c.interview_at || '';
+        if (!defaultDt) {
+          var d = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
+          d.setHours(11, 0, 0, 0);
+          var pad = function (n) { return String(n).padStart(2, '0'); };
+          defaultDt = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+        }
+        document.getElementById('sched-datetime').value = defaultDt;
+        document.getElementById('sched-duration').value = String(c.interview_duration_min || 45);
+        document.getElementById('sched-link').value = c.interview_link || '';
+        document.getElementById('sched-notes').value = c.interview_notes || '';
+        var modal = document.getElementById('schedule-modal');
+        modal.hidden = false;
+        requestAnimationFrame(function () { modal.classList.add('is-open'); });
+      }
+
+      function closeScheduleModal(didSave) {
+        if (!didSave && schedRevertSelect && schedPreviousStage) {
+          schedRevertSelect.value = schedPreviousStage;
+        }
+        var modal = document.getElementById('schedule-modal');
+        modal.classList.remove('is-open');
+        setTimeout(function () { modal.hidden = true; }, 180);
+        schedTargetEvalId = null;
+        schedPreviousStage = null;
+        schedRevertSelect = null;
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // Sidebar toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+      var sidebarHeader = document.getElementById('sidebar-header');
+      if (sidebar && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var next = sidebar.getAttribute('data-collapsed') !== 'true';
+          sidebar.setAttribute('data-collapsed', String(next));
+          sidebar.classList.toggle('w-[230px]', !next);
+          sidebar.classList.toggle('w-[68px]', next);
+          sidebar.classList.toggle('p-gutter-md', !next);
+          sidebar.classList.toggle('p-gutter-sm', next);
+          if (sidebarHeader) {
+            sidebarHeader.classList.toggle('justify-between', !next);
+            sidebarHeader.classList.toggle('flex-col', next);
+            sidebarHeader.classList.toggle('items-center', next);
+          }
+          sidebar.querySelectorAll('[data-sidebar-label]').forEach(function (el) { el.classList.toggle('hidden', next); });
+          sidebar.querySelectorAll('.sidebar-nav-link').forEach(function (link) {
+            link.classList.toggle('justify-center', next);
+            link.classList.toggle('px-gutter-sm', !next);
+            link.classList.toggle('px-0', next);
+          });
+          if (toggleIcon) toggleIcon.textContent = next ? 'chevron_right' : 'chevron_left';
+          toggleBtn.setAttribute('aria-expanded', String(!next));
+          toggleBtn.setAttribute('aria-label', next ? 'Expand sidebar' : 'Collapse sidebar');
+        });
+      }
+
+      function buildGmailUrl(toEmail, subject, body) {
+        var hrEmail = (localStorage.getItem('scout_hr_email') || '').trim();
+        var params = new URLSearchParams({ view: 'cm', fs: '1', to: toEmail || '', su: subject || '', body: body || '' });
+        if (hrEmail) params.set('authuser', hrEmail);
+        return 'https://mail.google.com/mail/?' + params.toString();
+      }
+
+      var roleSelect = document.getElementById('role-select');
+
+      function syncSidebarLinks(roleId) {
+        document.querySelectorAll('[data-nav-base]').forEach(function (a) {
+          var base = a.getAttribute('data-nav-base');
+          a.setAttribute('href', roleId ? base + '?role_id=' + encodeURIComponent(roleId) : base);
+        });
+      }
+      function setUrlRoleParam(roleId) {
+        var url = new URL(window.location.href);
+        if (roleId) url.searchParams.set('role_id', String(roleId));
+        else url.searchParams.delete('role_id');
+        window.history.replaceState({}, '', url.pathname + url.search);
+      }
+
+      function getActiveRole() {
+        return roles.find(function (r) { return r.id === activeRoleId; }) || null;
+      }
+
+      function tierStats(c, tierName) {
+        var items = (c.skill_breakdown || []).filter(function (s) {
+          return String(s.tier || '').replace('-', '_') === tierName;
+        });
+        if (!items.length) return '0/0';
+        var matched = items.filter(function (s) { return s.status === 'matched' && s.quote_verified; }).length;
+        return matched + '/' + items.length;
+      }
+
+      function badgeClassForStatus(status) {
+        if (status === 'matched') return 'bg-success-container text-on-success-container';
+        if (status === 'partial') return 'bg-warning-container text-on-warning-container';
+        return 'bg-light-error-container text-light-on-error-container';
+      }
+
+      function renderLeaderboard() {
+        var role = getActiveRole();
+        var tbody = document.getElementById('leaderboard-tbody');
+        var badge = document.getElementById('leaderboard-role-badge');
+        badge.textContent = role ? role.role_title + ' · Ranked by deterministic score' : 'No role selected';
+
+        if (!candidates.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="px-gutter-md py-gutter-md text-light-on-surface-variant">No completed evaluations for this role yet. Visit <a href="/candidate-pipeline' + (activeRoleId ? '?role_id=' + activeRoleId : '') + '" class="text-light-primary underline">Candidate Pipeline</a> to upload resumes.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = candidates.map(function (c, idx) {
+          var checked = selectedIds.indexOf(c.id) !== -1;
+          var isTop = idx === 0;
+          var scoreCls = c.verdict === 'Strong Interview' ? 'text-light-secondary' : (c.verdict === 'Human Review' ? 'text-warning' : 'text-light-error');
+          var dealCount = (c.triggered_dealbreakers || []).length;
+          var highlight = isTop
+            ? '<span class="px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-sm border border-light-secondary font-mono text-label-sm">Top match · ' + (c.unverified_quote_count || 0) + ' unverified quote' + ((c.unverified_quote_count || 0) === 1 ? '' : 's') + '</span>'
+            : '';
+
+          return '<tr' + (isTop ? ' class="bg-light-surface-container-low"' : '') + '>' +
+            '<td class="px-gutter-md py-gutter-sm"><input type="checkbox" data-pick-id="' + c.id + '"' + (checked ? ' checked' : '') + ' aria-label="Select ' + esc(c.candidate_name) + '" class="rounded-sm border-light-outline text-light-primary focus:ring-0"></td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md ' + (isTop ? 'text-light-primary' : 'text-light-on-surface-variant') + ' tabular-nums">#' + (idx + 1) + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm"><div class="flex flex-wrap items-center gap-gutter-sm"><span class="font-semibold text-light-on-surface">' + esc(c.candidate_name || c.filename) + '</span>' + highlight + '</div></td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md ' + scoreCls + ' tabular-nums">' + (c.overall_score ?? 0) + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-label-sm tabular-nums">' + tierStats(c, 'must_have') + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-label-sm tabular-nums">' + tierStats(c, 'nice_to_have') + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-label-sm ' + (dealCount > 0 ? 'text-light-error' : 'text-light-secondary') + ' tabular-nums">' + dealCount + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-label-sm">' + esc(c.recruiter_stage || 'New') + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderMatrix() {
+        var matrix = document.getElementById('comparison-matrix');
+        var countLabel = document.getElementById('compare-count-label');
+        var role = getActiveRole();
+        var picked = candidates.filter(function (c) { return selectedIds.indexOf(c.id) !== -1; });
+        countLabel.textContent = picked.length + ' selected (pick 2–3)';
+
+        if (!picked.length) {
+          matrix.className = 'grid grid-cols-1 border-y border-light-outline-variant bg-light-surface-container-lowest';
+          matrix.innerHTML = '<div class="p-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">Select candidates from the leaderboard above to compare side by side.</div>';
+          return;
+        }
+
+        var gridCols = picked.length === 1 ? 'md:grid-cols-1' : (picked.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3');
+        matrix.className = 'grid grid-cols-1 ' + gridCols + ' divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest';
+
+        // Collect ordered union of rubric skills
+        var allSkillNames = [];
+        if (role && role.rubric) {
+          (role.rubric.must_have_skills || []).concat(role.rubric.nice_to_have_skills || []).forEach(function (s) {
+            if (allSkillNames.indexOf(s) === -1) allSkillNames.push(s);
+          });
+        }
+        picked.forEach(function (c) {
+          (c.skill_breakdown || []).forEach(function (s) {
+            if (allSkillNames.indexOf(s.skill) === -1) allSkillNames.push(s.skill);
+          });
+        });
+
+        matrix.innerHTML = picked.map(function (c) {
+          var isStrong = c.verdict === 'Strong Interview';
+          var isReview = c.verdict === 'Human Review';
+          var scoreCls = isStrong ? 'text-light-secondary' : (isReview ? 'text-warning' : 'text-light-error');
+          var verdictBadge = isStrong
+            ? 'bg-success-container text-on-success-container'
+            : (isReview ? 'bg-warning-container text-on-warning-container' : 'bg-light-error-container text-light-on-error-container');
+          var verdictShort = isStrong ? 'Strong' : (isReview ? 'Review' : 'Low Fit');
+
+          var expItems = (c.past_experience_summary || []).slice(0, 2);
+          var expHtml = expItems.length
+            ? expItems.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('')
+            : '<li class="text-light-outline">No past experience bullets.</li>';
+
+          var skillMap = {};
+          (c.skill_breakdown || []).forEach(function (s) { skillMap[s.skill.toLowerCase()] = s; });
+
+          var skillRows = allSkillNames.map(function (skillName) {
+            var item = skillMap[skillName.toLowerCase()];
+            var status = item ? item.status : 'missing';
+            var label = status.charAt(0).toUpperCase() + status.slice(1);
+            return '<div class="py-gutter-xs flex items-center justify-between gap-2">' +
+              '<span class="truncate">' + esc(skillName) + '</span>' +
+              '<span class="px-gutter-xs py-0.5 rounded-sm font-mono text-label-sm shrink-0 ' + badgeClassForStatus(status) + '">' + label + '</span>' +
+            '</div>';
+          }).join('');
+
+          var redFlagCount = (c.red_flags || []).length;
+          var unvCount = c.unverified_quote_count || 0;
+          var stageOpts = STAGES.map(function (st) {
+            return '<option value="' + esc(st) + '"' + ((c.recruiter_stage || 'New') === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+          }).join('');
+          var inviteUrl = buildGmailUrl(c.candidate_email, 'Interview Invitation — ' + (role ? role.role_title : 'Open Role'), c.outreach_email);
+          var gmailCls = 'bg-light-primary text-light-on-primary border-light-primary hover:bg-light-primary-container';
+
+          return '<article class="flex flex-col justify-between">' +
+            '<div class="p-gutter-md flex flex-col gap-gutter-md">' +
+              '<div class="pb-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2">' +
+                '<span class="font-headline text-title-lg text-light-on-surface truncate">' + esc(c.candidate_name || c.filename) + '</span>' +
+                '<div class="flex items-center gap-gutter-xs shrink-0">' +
+                  '<span class="font-mono text-mono-md ' + scoreCls + ' tabular-nums">' + (c.overall_score ?? 0) + '</span>' +
+                  '<span class="px-gutter-xs py-0.5 rounded-sm font-mono text-label-sm ' + verdictBadge + '">' + verdictShort + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-mono text-label-sm text-light-outline">PAST EXPERIENCE</span>' +
+                '<ul class="list-disc pl-4 font-body text-body-sm text-light-on-surface-variant flex flex-col gap-gutter-xs">' + expHtml + '</ul>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-mono text-label-sm text-light-outline">SKILL MATRIX</span>' +
+                '<div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant text-body-sm">' + skillRows + '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between font-mono text-label-sm text-light-on-surface-variant">' +
+                '<span class="' + (redFlagCount > 0 ? 'text-warning' : '') + '">Red Flags: ' + redFlagCount + '</span>' +
+                '<span class="' + (unvCount > 0 ? 'text-warning' : 'text-light-secondary') + '">Unverified: ' + unvCount + '</span>' +
+              '</div>' +
+              (c.interview_at ? (
+                '<div class="p-gutter-sm bg-success-container/40 border border-light-secondary rounded flex flex-col gap-1">' +
+                  '<span class="font-mono text-label-sm text-light-secondary">SCHEDULED · ' + esc(formatInterviewTime(c.interview_at)) + '</span>' +
+                  '<div class="flex flex-wrap gap-1.5 font-label text-label-sm">' +
+                    (c.google_calendar_url ? '<a href="' + esc(c.google_calendar_url) + '" target="_blank" rel="noopener noreferrer" class="underline text-light-primary">Google Cal</a>' : '') +
+                    (c.ics_download_url ? '<a href="' + esc(c.ics_download_url) + '" class="underline text-light-on-surface">.ics</a>' : '') +
+                  '</div>' +
+                '</div>'
+              ) : '') +
+            '</div>' +
+            '<footer class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">' +
+              '<select data-matrix-stage="' + c.id + '" aria-label="Stage for ' + esc(c.candidate_name) + '" class="pl-gutter-sm pr-8 py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded font-body text-body-sm focus:border-light-primary focus:ring-0 max-w-full">' + stageOpts + '</select>' +
+              '<a href="' + esc(c.interview_at && c.gmail_compose_url ? c.gmail_compose_url : inviteUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-interactive px-gutter-sm py-gutter-xs border rounded font-label text-label-md whitespace-nowrap shrink-0 ' + gmailCls + '">Open in Gmail</a>' +
+            '</footer>' +
+          '</article>';
+        }).join('');
+      }
+
+      async function loadCandidates() {
+        if (!activeRoleId) {
+          candidates = [];
+          selectedIds = [];
+          renderLeaderboard();
+          renderMatrix();
+          return;
+        }
+        try {
+          showCompareSkeletons();
+          var res = await minDelay(fetch('/api/roles/' + activeRoleId + '/candidates'), 260);
+          if (!res.ok) return;
+          var all = await res.json();
+          candidates = all.filter(function (c) { return c.status === 'completed'; });
+          selectedIds = candidates.slice(0, 3).map(function (c) { return c.id; });
+          renderLeaderboard();
+          renderMatrix();
+        } catch (e) {}
+      }
+
+      async function loadRoles() {
+        try {
+          var res = await fetch('/api/roles');
+          if (!res.ok) return;
+          roles = await res.json();
+          if (!roles.length) {
+            activeRoleId = null;
+            roleSelect.innerHTML = '<option value="">No roles yet</option>';
+            syncSidebarLinks(null);
+            renderLeaderboard();
+            renderMatrix();
+            return;
+          }
+          var params = new URLSearchParams(window.location.search);
+          var target = params.get('role_id') || localStorage.getItem('scout_active_role_id');
+          if (target && roles.some(function (r) { return String(r.id) === target; })) {
+            activeRoleId = Number(target);
+          } else {
+            activeRoleId = roles[0].id;
+          }
+          var optsHtml = roles.map(function (r) {
+            return '<option value="' + r.id + '">' + esc(r.role_title) + '</option>';
+          }).join('');
+          roleSelect.innerHTML = optsHtml;
+          roleSelect.value = String(activeRoleId);
+          localStorage.setItem('scout_active_role_id', String(activeRoleId));
+          syncSidebarLinks(activeRoleId);
+          await loadCandidates();
+        } catch (e) {}
+      }
+
+      function onRoleSwitch(newId) {
+        activeRoleId = newId ? Number(newId) : null;
+        if (activeRoleId) {
+          roleSelect.value = String(activeRoleId);
+          localStorage.setItem('scout_active_role_id', String(activeRoleId));
+          setUrlRoleParam(activeRoleId);
+        }
+        syncSidebarLinks(activeRoleId);
+        loadCandidates();
+      }
+
+      roleSelect.addEventListener('change', function () { onRoleSwitch(this.value); });
+
+      document.getElementById('leaderboard-tbody').addEventListener('change', function (e) {
+        var cb = e.target.closest('[data-pick-id]');
+        if (!cb) return;
+        var id = Number(cb.getAttribute('data-pick-id'));
+        if (cb.checked) {
+          if (selectedIds.length >= 3) {
+            cb.checked = false;
+            alert('You can compare up to 3 candidates side by side.');
+            return;
+          }
+          if (selectedIds.indexOf(id) === -1) selectedIds.push(id);
+        } else {
+          selectedIds = selectedIds.filter(function (x) { return x !== id; });
+        }
+        renderMatrix();
+      });
+
+      document.getElementById('comparison-matrix').addEventListener('change', async function (e) {
+        var sel = e.target.closest('[data-matrix-stage]');
+        if (!sel) return;
+        var id = Number(sel.getAttribute('data-matrix-stage'));
+        var c = candidates.find(function (x) { return x.id === id; });
+        var prevStage = c ? (c.recruiter_stage || 'New') : 'New';
+        if (sel.value === 'Interview Scheduled') {
+          openScheduleModal(id, prevStage, sel);
+          return;
+        }
+        try {
+          var res = await fetch('/api/evaluations/' + id + '/stage', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ stage: sel.value }),
+          });
+          if (!res.ok) throw new Error((await res.json()).detail || 'Stage update failed');
+          if (c) c.recruiter_stage = sel.value;
+          renderLeaderboard();
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      });
+
+      document.getElementById('sched-close-btn').addEventListener('click', function () { closeScheduleModal(false); });
+      document.getElementById('sched-cancel-btn').addEventListener('click', function () { closeScheduleModal(false); });
+      document.getElementById('schedule-modal').addEventListener('click', function (e) {
+        if (e.target === this) closeScheduleModal(false);
+      });
+
+      document.getElementById('schedule-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!schedTargetEvalId) return;
+        var submitBtn = document.getElementById('sched-submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
+        try {
+          var res = await fetch('/api/evaluations/' + schedTargetEvalId + '/schedule-interview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              interview_at: document.getElementById('sched-datetime').value,
+              duration_min: Number(document.getElementById('sched-duration').value),
+              meeting_link: document.getElementById('sched-link').value.trim(),
+              notes: document.getElementById('sched-notes').value.trim(),
+            }),
+          });
+          if (!res.ok) throw new Error((await res.json()).detail || 'Failed to schedule interview');
+          var updated = await res.json();
+          var idx = candidates.findIndex(function (x) { return x.id === schedTargetEvalId; });
+          if (idx !== -1) Object.assign(candidates[idx], updated);
+          closeScheduleModal(true);
+          renderLeaderboard();
+          renderMatrix();
+        } catch (err) {
+          alert('Error: ' + err.message);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Save & Confirm Schedule';
+        }
+      });
+
+      loadRoles();
+    })();
+  </script>
+</body>
+</html>
+

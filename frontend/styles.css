@@ -1,0 +1,109 @@
+/* ScoutAgent shared motion, skeleton loaders, and micro-interactions */
+
+@keyframes scoutShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scoutPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scoutTabFade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #EFECE6 25%, #F7F5F1 50%, #EFECE6 75%);
+  background-size: 200% 100%;
+  animation: scoutShimmer 1.35s ease-in-out infinite;
+  border-radius: 3px;
+}
+
+main {
+  animation: scoutPageEnter 200ms ease-out;
+}
+
+.tab-panel-fade {
+  animation: scoutTabFade 180ms ease-out;
+}
+
+button,
+.sidebar-nav-link,
+[data-drawer-tab],
+[data-post-tab],
+[data-agent-tab],
+a.btn-interactive {
+  transition: all 150ms ease-out;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Smooth animated dashboard bars */
+.bar-fill {
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width;
+}
+
+/* Slide-over drawer animation */
+.drawer-panel {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+}
+
+.drawer-panel.is-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Modal fade + subtle scale */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-dialog {
+  transform: scale(0.97);
+  opacity: 0;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  main,
+  .tab-panel-fade,
+  .bar-fill,
+  .drawer-panel,
+  .modal-backdrop,
+  .modal-dialog {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

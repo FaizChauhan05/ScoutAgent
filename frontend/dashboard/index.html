@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ScoutAgent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A63',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4EE',
+        'on-success-container': '#003733',
+        'warning': '#925200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFECD6',
+        'on-warning-container': '#4D2800',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#003733',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAFAF9',
+        'light-on-background': '#231914',
+        'light-surface': '#FAFAF9',
+        'light-surface-dim': '#EAE7E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEDE9',
+        'light-surface-container-high': '#E7E4DF',
+        'light-surface-container-highest': '#DFDBD5',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#E7E4DF',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#7A6A60',
+        'light-outline-variant': '#D6CFC9',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: { 'state-change': '100ms', 'surface-enter': '180ms', 'surface-exit': '120ms' },
+      transitionDelay: { 'state-change': '0ms', 'surface-enter': '0ms', 'surface-exit': '0ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface">
+
+    <!-- Retractable Left Sidebar (230px expanded / 68px collapsed) -->
+    <aside id="app-sidebar" data-collapsed="false" class="w-[230px] shrink-0 min-h-screen h-screen sticky top-0 self-start bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col p-gutter-md transition-[width] duration-150">
+      <div class="flex flex-col gap-gutter-lg">
+        <div id="sidebar-header" class="flex items-center justify-between gap-gutter-sm">
+          <a href="/dashboard" title="ScoutAgent" class="flex items-center gap-gutter-sm px-gutter-xs text-light-on-surface min-w-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_search</span>
+            </span>
+            <span data-sidebar-label class="font-headline text-title-lg text-light-on-surface truncate">ScoutAgent</span>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span id="sidebar-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary workflow" class="flex flex-col gap-gutter-xs">
+          <a href="/dashboard" data-nav-base="/dashboard" aria-current="page" title="Dashboard" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-primary">1.</span>
+            <span data-sidebar-label>Dashboard</span>
+          </a>
+          <a href="/projects" data-nav-base="/projects" title="Projects" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">2.</span>
+            <span data-sidebar-label>Projects</span>
+          </a>
+          <a href="/role-portals" data-nav-base="/role-portals" title="Role &amp; Portals" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">work_outline</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">3.</span>
+            <span data-sidebar-label>Role &amp; Portals</span>
+          </a>
+          <a href="/candidate-pipeline" data-nav-base="/candidate-pipeline" title="Candidate Pipeline" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">4.</span>
+            <span data-sidebar-label>Candidate Pipeline</span>
+          </a>
+          <a href="/leaderboard-compare" data-nav-base="/leaderboard-compare" title="Leaderboard &amp; Compare" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">leaderboard</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">5.</span>
+            <span data-sidebar-label>Leaderboard &amp; Compare</span>
+          </a>
+          <a href="/agent-detail" data-nav-base="/agent-detail" title="Agent Detail" class="sidebar-nav-link flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smart_toy</span>
+            <span data-sidebar-label class="font-mono text-label-sm tabular-nums text-light-outline">6.</span>
+            <span data-sidebar-label>Agent Detail</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg max-w-[1120px]">
+
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Dashboard</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <label for="dashboard-role-filter" class="font-mono text-label-sm text-light-on-surface-variant whitespace-nowrap">Role</label>
+          <select id="dashboard-role-filter" aria-label="Filter dashboard metrics by role" class="pl-gutter-sm pr-9 py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0 min-w-[180px]">
+            <option value="all" selected>All Roles</option>
+          </select>
+          <button id="load-demo-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface rounded border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change disabled:opacity-60">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">database</span>
+            <span id="load-demo-label" class="font-label text-label-md">Load demo data</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Screening Progress (Open Flat Strip) -->
+      <section aria-label="Screening progress" class="pb-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-title text-title-lg text-light-on-surface">Batch Screening Progress</span>
+            <span id="progress-count" class="font-mono text-mono-md text-light-primary tabular-nums">0 / 0 Screened</span>
+          </div>
+          <div id="progress-status" class="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm tabular-nums">
+            <span class="text-warning">0 Processing</span>
+            <span class="text-light-outline" aria-hidden="true">·</span>
+            <span class="text-light-on-surface-variant">0 Queued</span>
+            <span class="text-light-outline" aria-hidden="true">·</span>
+            <span class="text-light-secondary">0 Failed</span>
+          </div>
+        </div>
+        <div id="progress-bar-track" class="w-full h-2.5 bg-light-surface-container rounded-sm overflow-hidden flex">
+          <div id="progress-bar-completed" class="h-full bar-fill" style="width: 0%; background-color: #0F766E"></div>
+          <div id="progress-bar-pending" class="h-full bar-fill" style="width: 0%; background-color: #D97706"></div>
+          <div id="progress-bar-failed" class="h-full bar-fill" style="width: 0%; background-color: #DC2626"></div>
+        </div>
+      </section>
+
+      <!-- Unified 6-Metric KPI Strip -->
+      <section id="kpi-strip" aria-label="Key metrics" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-y border-light-outline-variant bg-light-surface-container-lowest">
+        <article class="px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Total Applied</span>
+          <span id="kpi-applied" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</span>
+        </article>
+        <article class="px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Avg Score</span>
+          <span id="kpi-avg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</span>
+        </article>
+        <article class="px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Top Score</span>
+          <span id="kpi-top" class="font-headline text-headline-lg text-light-secondary tabular-nums">0</span>
+        </article>
+        <article class="px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Action Needed</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span id="kpi-action" class="font-headline text-headline-lg text-light-primary tabular-nums">0</span>
+            <span class="font-mono text-label-sm text-light-outline">New</span>
+          </div>
+        </article>
+        <article class="px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Unverified Caught</span>
+          <span id="kpi-unverified" class="font-headline text-headline-lg text-warning tabular-nums">0</span>
+        </article>
+        <article class="px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant">Dealbreakers</span>
+          <span id="kpi-dealbreakers" class="font-headline text-headline-lg text-light-error tabular-nums">0</span>
+        </article>
+      </section>
+
+      <!-- Two-Column Middle Row: Hiring Funnel + Top Missing Skills -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-light-outline-variant pb-gutter-lg border-b border-light-outline-variant">
+        <section aria-labelledby="funnel-heading" class="lg:pr-gutter-xl pb-gutter-lg lg:pb-0 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="funnel-heading" class="font-title text-title-lg text-light-on-surface">Hiring Funnel</h2>
+            <span id="funnel-role-label" class="font-mono text-label-sm text-light-outline">All Roles</span>
+          </div>
+          <div id="funnel-bars" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+
+        <section aria-labelledby="missing-heading" class="lg:pl-gutter-xl pt-gutter-lg lg:pt-0 border-t lg:border-t-0 border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="missing-heading" class="font-title text-title-lg text-light-on-surface">Top Missing Skills</h2>
+            <span class="font-mono text-label-sm text-light-outline">Must-have gaps</span>
+          </div>
+          <div id="missing-skills-list" class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-sm text-light-on-surface-variant">No missing skill data yet.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Portal Performance Section -->
+      <section aria-labelledby="portal-perf-heading" class="pb-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="portal-perf-heading" class="font-title text-title-lg text-light-on-surface">Portal Performance</h2>
+          <span id="portal-top-badge" class="px-gutter-sm py-0.5 bg-success-container text-on-success-container rounded-sm border border-light-secondary font-mono text-label-sm">Top source: —</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-12 items-center gap-gutter-sm font-mono text-label-sm text-light-outline pb-gutter-xs border-b border-light-outline-variant">
+            <span class="col-span-3">Portal</span>
+            <span class="col-span-4">Response Share</span>
+            <span class="col-span-1 text-right">Share</span>
+            <span class="col-span-1 text-right">Apps</span>
+            <span class="col-span-1 text-right">Avg</span>
+            <span class="col-span-2 text-right">Strong Fits</span>
+          </div>
+          <div id="portal-perf-rows" class="flex flex-col gap-gutter-sm"></div>
+        </div>
+      </section>
+
+      <!-- Portal x Role Matrix Table -->
+      <section aria-labelledby="portal-matrix-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="portal-matrix-heading" class="font-title text-title-lg text-light-on-surface">Portal × Role Matrix</h2>
+          <span class="font-mono text-label-sm text-light-outline">Live distribution</span>
+        </div>
+
+        <div class="overflow-x-auto border-t border-b border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
+                <th class="px-gutter-md py-gutter-sm font-medium">Role Title</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Posted On</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Top Source</th>
+                <th class="px-gutter-md py-gutter-sm font-medium text-right">Total Applied</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Response Split</th>
+              </tr>
+            </thead>
+            <tbody id="portal-matrix-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+              <tr><td colspan="5" class="px-gutter-md py-gutter-md text-light-on-surface-variant">No roles yet. Click <strong>Load demo data</strong> or create a role in <a href="/role-portals" class="text-light-primary underline">Role &amp; Portals</a>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Available Roles Table -->
+      <section aria-labelledby="roles-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="roles-heading" class="font-title text-title-lg text-light-on-surface">Available Roles</h2>
+          <span id="available-roles-count" class="font-mono text-label-sm text-light-outline">0 active pipelines</span>
+        </div>
+
+        <div class="overflow-x-auto border-t border-b border-light-outline-variant bg-light-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
+                <th class="px-gutter-md py-gutter-sm font-medium">Role Title</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Experience Level</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Applied / Screened</th>
+                <th class="px-gutter-md py-gutter-sm font-medium">Strong Fits</th>
+                <th class="px-gutter-md py-gutter-sm font-medium text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="available-roles-tbody" class="divide-y divide-light-outline-variant font-body text-body-md">
+              <tr><td colspan="5" class="px-gutter-md py-gutter-md text-light-on-surface-variant">No active pipelines yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var roles = [];
+      var activeRoleId = null;
+      var pollTimer = null;
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // Sidebar collapse toggle
+      var sidebar = document.getElementById('app-sidebar');
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      var toggleIcon = document.getElementById('sidebar-toggle-icon');
+      var sidebarHeader = document.getElementById('sidebar-header');
+      if (sidebar && toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var next = sidebar.getAttribute('data-collapsed') !== 'true';
+          sidebar.setAttribute('data-collapsed', String(next));
+          sidebar.classList.toggle('w-[230px]', !next);
+          sidebar.classList.toggle('w-[68px]', next);
+          sidebar.classList.toggle('p-gutter-md', !next);
+          sidebar.classList.toggle('p-gutter-sm', next);
+          if (sidebarHeader) {
+            sidebarHeader.classList.toggle('justify-between', !next);
+            sidebarHeader.classList.toggle('flex-col', next);
+            sidebarHeader.classList.toggle('items-center', next);
+          }
+          sidebar.querySelectorAll('[data-sidebar-label]').forEach(function (el) { el.classList.toggle('hidden', next); });
+          sidebar.querySelectorAll('.sidebar-nav-link').forEach(function (link) {
+            link.classList.toggle('justify-center', next);
+            link.classList.toggle('px-gutter-sm', !next);
+            link.classList.toggle('px-0', next);
+          });
+          if (toggleIcon) toggleIcon.textContent = next ? 'chevron_right' : 'chevron_left';
+          toggleBtn.setAttribute('aria-expanded', String(!next));
+          toggleBtn.setAttribute('aria-label', next ? 'Expand sidebar' : 'Collapse sidebar');
+        });
+      }
+
+      function syncSidebarLinks(roleId) {
+        document.querySelectorAll('[data-nav-base]').forEach(function (a) {
+          var base = a.getAttribute('data-nav-base');
+          a.setAttribute('href', roleId ? base + '?role_id=' + encodeURIComponent(roleId) : base);
+        });
+      }
+
+      function setUrlRoleParam(roleId) {
+        var url = new URL(window.location.href);
+        if (roleId) url.searchParams.set('role_id', String(roleId));
+        else url.searchParams.delete('role_id');
+        window.history.replaceState({}, '', url.pathname + url.search);
+      }
+
+      function isDemoLoaded() {
+        var titles = roles.map(function (r) { return r.role_title; });
+        return titles.indexOf('Junior AI Engineer') !== -1 && titles.indexOf('Engineering Manager') !== -1;
+      }
+
+      function syncDemoButtonState() {
+        var btn = document.getElementById('load-demo-btn');
+        var label = document.getElementById('load-demo-label');
+        if (!btn || !label) return;
+        var loaded = isDemoLoaded();
+        btn.disabled = loaded;
+        label.textContent = loaded ? 'Demo data loaded' : 'Load demo data';
+        btn.classList.toggle('bg-light-surface-container-low', loaded);
+        btn.classList.toggle('text-light-outline', loaded);
+        btn.classList.toggle('cursor-not-allowed', loaded);
+        btn.classList.toggle('bg-light-surface-container-lowest', !loaded);
+        btn.classList.toggle('text-light-on-surface', !loaded);
+        btn.classList.toggle('hover:bg-light-surface-container-low', !loaded);
+      }
+
+      var roleFilterSelect = document.getElementById('dashboard-role-filter');
+
+      function populateRoleSelectors(selectedFilter) {
+        roleFilterSelect.innerHTML = '<option value="all">All Roles</option>' +
+          roles.map(function (r) {
+            return '<option value="' + r.id + '">' + esc(r.role_title) + '</option>';
+          }).join('');
+        roleFilterSelect.value = selectedFilter;
+
+        if (roles.length) {
+          if (!activeRoleId || !roles.some(function (r) { return r.id === activeRoleId; })) {
+            activeRoleId = roles[0].id;
+          }
+          localStorage.setItem('scout_active_role_id', String(activeRoleId));
+        } else {
+          activeRoleId = null;
+          localStorage.removeItem('scout_active_role_id');
+        }
+        syncSidebarLinks(activeRoleId);
+        syncDemoButtonState();
+      }
+
+      var PORTAL_COLORS = {
+        'Naukri.com': '#2563EB',
+        'Hirist': '#7C3AED',
+        'Wellfound': '#EA580C',
+        'LinkedIn Jobs': '#0A66C2',
+        'Indeed India': '#0891B2',
+        'Foundit': '#9333EA',
+        'Direct Upload': '#64748B',
+      };
+
+      var MISSING_SKILL_COLORS = ['#DC2626', '#EA580C', '#D97706'];
+
+      function minDelay(promise, ms) {
+        return Promise.all([
+          promise,
+          new Promise(function (resolve) { setTimeout(resolve, ms); })
+        ]).then(function (arr) { return arr[0]; });
+      }
+
+      function animateBars(scopeEl) {
+        var root = scopeEl || document;
+        var bars = root.querySelectorAll('[data-target-width]');
+        requestAnimationFrame(function () {
+          bars.forEach(function (bar) {
+            var target = bar.getAttribute('data-target-width') || '0%';
+            var delay = Number(bar.getAttribute('data-bar-delay') || 0);
+            if (delay > 0) {
+              setTimeout(function () { bar.style.width = target; }, delay);
+            } else {
+              bar.style.width = target;
+            }
+          });
+        });
+      }
+
+      function showDashboardSkeletons() {
+        document.getElementById('progress-count').innerHTML = '<span class="inline-block w-24 h-4 skeleton align-middle"></span>';
+        document.getElementById('progress-bar-completed').style.width = '0%';
+        document.getElementById('progress-bar-pending').style.width = '0%';
+        document.getElementById('progress-bar-failed').style.width = '0%';
+        ['kpi-applied', 'kpi-avg', 'kpi-top', 'kpi-action', 'kpi-unverified', 'kpi-dealbreakers'].forEach(function (id) {
+          document.getElementById(id).innerHTML = '<span class="inline-block w-10 h-7 skeleton"></span>';
+        });
+        var skRow = '<div class="grid grid-cols-12 items-center gap-gutter-sm"><span class="col-span-4 h-3 skeleton"></span><div class="col-span-6 h-2.5 skeleton"></div><span class="col-span-2 h-3 skeleton"></span></div>';
+        document.getElementById('funnel-bars').innerHTML = skRow + skRow + skRow + skRow + skRow;
+        var skSkill = '<div class="flex flex-col gap-gutter-xs"><div class="flex justify-between gap-4"><span class="w-40 h-3 skeleton"></span><span class="w-20 h-3 skeleton"></span></div><div class="w-full h-2.5 skeleton"></div></div>';
+        document.getElementById('missing-skills-list').innerHTML = skSkill + skSkill + skSkill;
+        var skPortal = '<div class="grid grid-cols-12 items-center gap-gutter-sm"><span class="col-span-3 h-3 skeleton"></span><div class="col-span-4 h-2.5 skeleton"></div><span class="col-span-1 h-3 skeleton"></span><span class="col-span-1 h-3 skeleton"></span><span class="col-span-1 h-3 skeleton"></span><span class="col-span-2 h-3 skeleton"></span></div>';
+        document.getElementById('portal-perf-rows').innerHTML = skPortal + skPortal + skPortal + skPortal;
+        var skTr = '<tr><td class="px-gutter-md py-gutter-sm"><span class="inline-block w-32 h-3 skeleton"></span></td><td class="px-gutter-md py-gutter-sm"><span class="inline-block w-28 h-3 skeleton"></span></td><td class="px-gutter-md py-gutter-sm"><span class="inline-block w-20 h-3 skeleton"></span></td><td class="px-gutter-md py-gutter-sm"><span class="inline-block w-10 h-3 skeleton"></span></td><td class="px-gutter-md py-gutter-sm"><span class="inline-block w-36 h-3 skeleton"></span></td></tr>';
+        document.getElementById('portal-matrix-tbody').innerHTML = skTr + skTr;
+        document.getElementById('available-roles-tbody').innerHTML = skTr + skTr;
+      }
+
+      function renderMetrics(m) {
+        var total = m.total_applied || 0;
+        var completed = m.completed || 0;
+        var pending = (m.processing || 0) + (m.queued || 0);
+        var failed = m.failed || 0;
+        var compPct = total > 0 ? Math.round((completed / total) * 100) : 0;
+        var pendPct = total > 0 ? Math.round((pending / total) * 100) : 0;
+        var failPct = total > 0 ? Math.round((failed / total) * 100) : 0;
+
+        document.getElementById('progress-count').textContent = completed + ' / ' + total + ' Screened';
+        document.getElementById('progress-bar-completed').setAttribute('data-target-width', compPct + '%');
+        document.getElementById('progress-bar-pending').setAttribute('data-target-width', pendPct + '%');
+        document.getElementById('progress-bar-failed').setAttribute('data-target-width', failPct + '%');
+        document.getElementById('progress-status').innerHTML =
+          '<span class="inline-flex items-center gap-1.5" style="color:#0F766E"><span class="w-2 h-2 rounded-full inline-block" style="background-color:#0F766E"></span>' + completed + ' Completed</span>' +
+          '<span class="text-light-outline" aria-hidden="true">·</span>' +
+          '<span class="inline-flex items-center gap-1.5" style="color:#D97706"><span class="w-2 h-2 rounded-full inline-block" style="background-color:#D97706"></span>' + (m.processing || 0) + ' Processing / ' + (m.queued || 0) + ' Queued</span>' +
+          '<span class="text-light-outline" aria-hidden="true">·</span>' +
+          '<span class="inline-flex items-center gap-1.5" style="color:#DC2626"><span class="w-2 h-2 rounded-full inline-block" style="background-color:#DC2626"></span>' + failed + ' Failed</span>';
+
+        document.getElementById('kpi-applied').textContent = String(total);
+        document.getElementById('kpi-avg').textContent = completed ? String(m.avg_score || 0) : '—';
+        document.getElementById('kpi-top').textContent = completed ? String(m.top_score || 0) : '—';
+        document.getElementById('kpi-action').textContent = String(m.action_needed || 0);
+        document.getElementById('kpi-unverified').textContent = String(m.total_unverified_quotes || 0);
+        document.getElementById('kpi-dealbreakers').textContent = String(m.total_dealbreakers_triggered || 0);
+        document.getElementById('funnel-role-label').textContent = m.role_title || 'All Roles';
+
+        var st = m.stage_counts || {};
+        var funnelRows = [
+          { label: 'Applied', count: total, color: '#3B82F6' },
+          { label: 'Screened', count: completed, color: '#6366F1' },
+          { label: 'Shortlisted', count: st['Shortlisted'] || 0, color: '#10B981' },
+          { label: 'Interview Scheduled', count: st['Interview Scheduled'] || 0, color: '#F59E0B' },
+          { label: 'Rejected', count: st['Rejected'] || 0, color: '#EF4444' },
+        ];
+        document.getElementById('funnel-bars').innerHTML = funnelRows.map(function (row, idx) {
+          var w = total > 0 ? Math.round((row.count / total) * 100) : 0;
+          return '<div class="grid grid-cols-12 items-center gap-gutter-sm">' +
+            '<span class="col-span-4 inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface truncate">' +
+              '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + row.color + '"></span>' +
+              '<span class="truncate">' + esc(row.label) + '</span>' +
+            '</span>' +
+            '<div class="col-span-6 h-2.5 bg-light-surface-container rounded-sm overflow-hidden">' +
+              '<div class="h-full bar-fill rounded-sm" data-target-width="' + w + '%" data-bar-delay="' + (idx * 40) + '" style="width: 0%; background-color:' + row.color + '"></div>' +
+            '</div>' +
+            '<span class="col-span-2 text-right font-mono text-label-sm tabular-nums" style="color:' + row.color + '">' + row.count + '</span>' +
+          '</div>';
+        }).join('');
+
+        var missing = m.top_missing_skills || [];
+        var missingEl = document.getElementById('missing-skills-list');
+        if (!missing.length) {
+          missingEl.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant">No missing must-have skill gaps detected.</p>';
+        } else {
+          missingEl.innerHTML = missing.map(function (item, i) {
+            var color = MISSING_SKILL_COLORS[i] || '#D97706';
+            return '<div class="flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="inline-flex items-center gap-2 font-body text-body-md text-light-on-surface truncate">' +
+                  '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + color + '"></span>' +
+                  '<span class="truncate">' + esc(item.skill) + '</span>' +
+                '</span>' +
+                '<span class="font-mono text-label-sm tabular-nums whitespace-nowrap" style="color:' + color + '">' + item.pct + '% missing (' + item.count + ')</span>' +
+              '</div>' +
+              '<div class="w-full h-2.5 bg-light-surface-container rounded-sm overflow-hidden">' +
+                '<div class="h-full bar-fill rounded-sm" data-target-width="' + item.pct + '%" data-bar-delay="' + (i * 50) + '" style="width: 0%; background-color:' + color + '"></div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+        animateBars(document.body);
+      }
+
+      function shortPortalLabel(name) {
+        if (name === 'Naukri.com') return 'Naukri';
+        if (name === 'LinkedIn Jobs') return 'LinkedIn';
+        if (name === 'Indeed India') return 'Indeed';
+        if (name === 'Direct Upload') return 'Direct';
+        return name;
+      }
+
+      function renderPortals(analytics) {
+        var rows = analytics.overall_portals || [];
+        var topRow = rows.length && rows[0].total_applications > 0 ? rows[0] : null;
+        document.getElementById('portal-top-badge').textContent = topRow
+          ? 'Top source: ' + topRow.portal + ' · ' + topRow.share_pct + '% of responses · ' + topRow.strong_interviews + ' Strong Fit' + (topRow.strong_interviews === 1 ? '' : 's')
+          : 'Top source: —';
+
+        document.getElementById('portal-perf-rows').innerHTML = rows.map(function (p, idx) {
+          var color = PORTAL_COLORS[p.portal] || '#64748B';
+          var isTop = idx === 0 && p.total_applications > 0;
+          var avgDisplay = p.total_applications > 0 ? String(p.avg_score) : '—';
+          return '<div class="grid grid-cols-12 items-center gap-gutter-sm">' +
+            '<span class="col-span-3 inline-flex items-center gap-2 font-body text-body-sm ' + (isTop ? 'font-semibold text-light-on-surface' : 'text-light-on-surface') + ' truncate">' +
+              '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + color + '"></span>' +
+              '<span class="truncate">' + esc(p.portal) + '</span>' +
+            '</span>' +
+            '<div class="col-span-4 h-2.5 bg-light-surface-container rounded-sm overflow-hidden">' +
+              '<div class="h-full bar-fill rounded-sm" data-target-width="' + p.share_pct + '%" data-bar-delay="' + (idx * 40) + '" style="width: 0%; background-color:' + color + '"></div>' +
+            '</div>' +
+            '<span class="col-span-1 text-right font-mono text-label-sm tabular-nums" style="color:' + (p.total_applications > 0 ? color : '#7A6A60') + '">' + p.share_pct + '%</span>' +
+            '<span class="col-span-1 text-right font-mono text-label-sm text-light-on-surface tabular-nums">' + p.total_applications + '</span>' +
+            '<span class="col-span-1 text-right font-mono text-label-sm text-light-on-surface-variant tabular-nums">' + avgDisplay + '</span>' +
+            '<span class="col-span-2 text-right font-mono text-label-sm ' + (p.strong_interviews > 0 ? 'text-light-secondary' : 'text-light-outline') + ' tabular-nums">' + p.strong_interviews + '</span>' +
+          '</div>';
+        }).join('');
+        animateBars(document.getElementById('portal-perf-rows'));
+
+        var byRole = analytics.by_role || [];
+        var matrixTbody = document.getElementById('portal-matrix-tbody');
+        var rolesTbody = document.getElementById('available-roles-tbody');
+        document.getElementById('available-roles-count').textContent = byRole.length + ' active pipeline' + (byRole.length === 1 ? '' : 's');
+
+        if (!byRole.length) {
+          matrixTbody.innerHTML = '<tr><td colspan="5" class="px-gutter-md py-gutter-md text-light-on-surface-variant">No roles yet. Click <strong>Load demo data</strong> or create a role in <a href="/role-portals" class="text-light-primary underline">Role &amp; Portals</a>.</td></tr>';
+          rolesTbody.innerHTML = '<tr><td colspan="5" class="px-gutter-md py-gutter-md text-light-on-surface-variant">No active pipelines yet.</td></tr>';
+          return;
+        }
+
+        matrixTbody.innerHTML = byRole.map(function (r) {
+          var postedChips = (r.posted_portals || []).length
+            ? r.posted_portals.map(function (p) {
+                return '<span class="px-1.5 py-0.5 bg-light-surface-container-low border border-light-outline-variant rounded-sm font-mono text-label-sm text-light-on-surface">' + esc(p) + '</span>';
+              }).join('')
+            : '<span class="font-mono text-label-sm text-light-outline">Not marked live</span>';
+          var splitParts = (r.portal_breakdown || [])
+            .filter(function (b) { return b.total_applications > 0; })
+            .map(function (b) { return shortPortalLabel(b.portal) + ': ' + b.total_applications; });
+          return '<tr>' +
+            '<td class="px-gutter-md py-gutter-sm font-semibold text-light-on-surface whitespace-nowrap">' + esc(r.role_title) + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm"><div class="flex flex-wrap gap-1">' + postedChips + '</div></td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-label-sm ' + (r.top_portal !== '—' ? 'text-light-secondary' : 'text-light-outline') + ' whitespace-nowrap">' + esc(r.top_portal) + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm text-right font-mono text-mono-md tabular-nums">' + r.total_applied + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-label-sm text-light-on-surface-variant whitespace-nowrap">' + esc(splitParts.join(' · ') || 'No responses yet') + '</td>' +
+          '</tr>';
+        }).join('');
+
+        rolesTbody.innerHTML = byRole.map(function (r) {
+          return '<tr>' +
+            '<td class="px-gutter-md py-gutter-sm font-semibold text-light-on-surface">' + esc(r.role_title) + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm text-light-on-surface-variant">' + esc(r.experience_level || '—') + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums">' + r.total_applied + ' / ' + r.screened_count + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-secondary tabular-nums">' + r.strong_interviews + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm text-right">' +
+              '<a href="/candidate-pipeline?role_id=' + r.role_id + '" class="inline-flex items-center px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface">Open Pipeline</a>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      async function loadDashboardData(skipSkeleton) {
+        try {
+          if (!skipSkeleton) showDashboardSkeletons();
+          var filterVal = roleFilterSelect.value || 'all';
+          var metricsUrl = filterVal === 'all' ? '/api/dashboard-metrics' : '/api/roles/' + encodeURIComponent(filterVal) + '/metrics';
+          var portalUrl = filterVal === 'all' ? '/api/portal-analytics' : '/api/portal-analytics?role_id=' + encodeURIComponent(filterVal);
+
+          var fetcher = Promise.all([fetch(metricsUrl), fetch(portalUrl)]);
+          var results = skipSkeleton ? await fetcher : await minDelay(fetcher, 280);
+          if (!results[0].ok || !results[1].ok) return;
+          var metrics = await results[0].json();
+          var analytics = await results[1].json();
+          renderMetrics(metrics);
+          renderPortals(analytics);
+
+          if (pollTimer) clearTimeout(pollTimer);
+          if ((metrics.processing || 0) + (metrics.queued || 0) > 0) {
+            pollTimer = setTimeout(function () { loadDashboardData(true); }, 2000);
+          }
+        } catch (e) {}
+      }
+
+      async function init(preferredRoleId) {
+        try {
+          var res = await fetch('/api/roles');
+          if (!res.ok) return;
+          roles = await res.json();
+
+          var params = new URLSearchParams(window.location.search);
+          var urlRoleId = params.get('role_id');
+          var savedRoleId = localStorage.getItem('scout_active_role_id');
+          var candidateId = preferredRoleId ? String(preferredRoleId) : (urlRoleId || savedRoleId);
+
+          if (candidateId && roles.some(function (r) { return String(r.id) === candidateId; })) {
+            activeRoleId = Number(candidateId);
+          } else if (roles.length) {
+            activeRoleId = roles[0].id;
+          } else {
+            activeRoleId = null;
+          }
+
+          var initialFilter = (urlRoleId && roles.some(function (r) { return String(r.id) === urlRoleId; })) ? urlRoleId : 'all';
+          populateRoleSelectors(initialFilter);
+          await loadDashboardData();
+        } catch (e) {}
+      }
+
+      roleFilterSelect.addEventListener('change', function () {
+        var val = roleFilterSelect.value;
+        if (val !== 'all') {
+          activeRoleId = Number(val);
+          localStorage.setItem('scout_active_role_id', val);
+          setUrlRoleParam(activeRoleId);
+          syncSidebarLinks(activeRoleId);
+        } else {
+          setUrlRoleParam(null);
+        }
+        loadDashboardData();
+      });
+
+      document.getElementById('load-demo-btn').addEventListener('click', async function () {
+        var btn = this;
+        var label = document.getElementById('load-demo-label');
+        if (btn.disabled) return;
+        btn.disabled = true;
+        label.textContent = 'Loading...';
+        try {
+          var res = await fetch('/api/seed-demo', { method: 'POST' });
+          if (!res.ok) throw new Error((await res.json()).detail || 'Failed to seed demo');
+          var data = await res.json();
+          await init(data.role_id);
+        } catch (err) {
+          alert('Error: ' + err.message);
+          syncDemoButtonState();
+        }
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>
+

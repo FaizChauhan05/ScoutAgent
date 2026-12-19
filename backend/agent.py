@@ -129,15 +129,42 @@ def _call_structured(prompt: str, schema: type, system_instruction: str, max_ret
     raise last_error
 
 
+APPROVED_PORTALS = [
+    "Naukri.com",
+    "Hirist",
+    "Wellfound",
+    "LinkedIn Jobs",
+    "Indeed India",
+    "Foundit",
+]
+
+_PORTAL_CANONICAL = {p.lower(): p for p in APPROVED_PORTALS}
+
+
 def build_role_package(jd_text: str) -> RolePackage:
+    portal_list = ", ".join(APPROVED_PORTALS)
     system_instruction = (
-        "You are an expert technical recruiter. Given a raw Job Description, extract a crisp "
+        "You are an expert technical recruiter hiring in India. Given a raw Job Description, extract a crisp "
         "evaluation rubric (must-have skills, nice-to-have skills, dealbreakers, experience level), "
         "draft two ready-to-publish job posts (one engaging LinkedIn post and one concise job-board post), "
-        "and recommend the best platforms to post it on with a 1-line reason each."
+        f"and pick 2 to 4 best-fit portals for recommended_platforms EXCLUSIVELY from this fixed list: {portal_list}. "
+        "Use the exact portal names from that list with a 1-line reason each. "
+        "Do NOT invent other portals and do NOT force all 6 portals onto every role."
     )
     prompt = f"Analyze this Job Description and build the role package:\n\n{jd_text}"
-    return _call_structured(prompt, RolePackage, system_instruction)
+    pkg = _call_structured(prompt, RolePackage, system_instruction)
+    filtered = []
+    seen = set()
+    for rec in pkg.recommended_platforms:
+        key = (rec.platform or "").strip().lower()
+        canonical = _PORTAL_CANONICAL.get(key)
+        if canonical and canonical not in seen:
+            rec.platform = canonical
+            filtered.append(rec)
+            seen.add(canonical)
+    if filtered:
+        pkg.recommended_platforms = filtered[:4]
+    return pkg
 
 
 def evaluate_candidate(

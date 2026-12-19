@@ -13,4 +13,4 @@ def extract_text_from_bytes(filename: str, data : bytes) -> str:
     if filename.lower().endswith(".pdf"):
         with pymupdf.open(stream = data, filetype = "pdf") as doc:
             return "\n".join(page.get_text("text") for page in doc).strip()
-    return data.decode("utf-8", erros = "ignore").strip()
+    return data.decode("utf-8", errors = "ignore").strip()
