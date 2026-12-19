@@ -5,7 +5,7 @@ An evidence-grounded, event-driven AI HR Recruiter & ATS screening workbench bui
 ScoutAgent turns raw Job Descriptions into weighted evaluation rubrics, screens resumes asynchronously in the background, verifies every LLM-cited quote against the source resume text to prevent hallucinations, and gives recruiters one-click outreach tools.
 
 ## Live Demo
-- **App:** `https://your-render-url.onrender.com` *(replace after deploying on Render)*
+- **App:** `https://scoutagent-aycc.onrender.com/agent-detail` 
 - **Zero-API Demo:** Click **Load demo data** on the Candidate Screening page to seed a sample **Junior AI Engineer** role with 3 pre-evaluated candidates (`Strong Interview`, `Human Review`, and `Low Fit`).
 
 ## Key Features
