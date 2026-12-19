@@ -17,7 +17,6 @@ from backend.schema import (
 load_dotenv()
 
 MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-FALLBACK_MODEL_ID = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-2.5-flash")
 client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
 
@@ -26,31 +25,9 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def mask_pii_for_blind_screening(resume_text: str, candidate_hint: str = "") -> str:
-    """Scrub basic PII and name headers before sending resume text to the LLM."""
-    scrubbed = resume_text
-    # Emails
-    scrubbed = re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "[EMAIL]", scrubbed)
-    # Phone numbers (simple international/local pattern)
-    scrubbed = re.sub(r"\+?\d[\d\s\-()]{8,}\d", "[PHONE]", scrubbed)
-    # URLs (LinkedIn, GitHub, portfolios)
-    scrubbed = re.sub(r"https?://\S+|www\.\S+", "[LINK]", scrubbed)
-    # Graduation / birth years (1980-2029)
-    scrubbed = re.sub(r"\b(19[89]\d|20[0-2]\d)\b", "[YEAR]", scrubbed)
-    if candidate_hint and len(candidate_hint) > 2:
-        scrubbed = re.sub(re.escape(candidate_hint), "[CANDIDATE]", scrubbed, flags=re.IGNORECASE)
-
-    # Redact common "First Last | ..." or standalone name header on the first line
-    lines = scrubbed.splitlines()
-    if lines:
-        first = lines[0]
-        if "|" in first:
-            parts = first.split("|")
-            parts[0] = "[CANDIDATE] "
-            lines[0] = "|".join(parts)
-        elif len(first.split()) <= 4 and not any(ch in first for ch in ".:;"):
-            lines[0] = "[CANDIDATE]"
-    return "\n".join(lines)
+def _extract_email_regex(resume_text: str) -> str:
+    match = re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", resume_text)
+    return match.group(0) if match else ""
 
 
 def _verify_quotes_and_score(
@@ -111,6 +88,9 @@ def _verify_quotes_and_score(
     evaluation.overall_score = final_score
     evaluation.unverified_quote_count = unverified_count
 
+    if not evaluation.candidate_email:
+        evaluation.candidate_email = _extract_email_regex(source_text)
+
     if final_score >= 75 and not evaluation.triggered_dealbreakers:
         evaluation.verdict = "Strong Interview"
     elif final_score >= 45:
@@ -122,36 +102,30 @@ def _verify_quotes_and_score(
 
 
 def _call_structured(prompt: str, schema: type, system_instruction: str, max_retries: int = 3):
-    models_to_try = [MODEL_ID, FALLBACK_MODEL_ID]
     last_error = None
-
-    for model in models_to_try:
-        for attempt in range(max_retries):
-            try:
-                response = client.models.generate_content(
-                    model=model,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
-                        response_mime_type="application/json",
-                        response_schema=schema,
-                        temperature=0.1,
-                    ),
-                )
-                if getattr(response, "parsed", None) is not None:
-                    return response.parsed
-                return schema.model_validate_json(response.text)
-            except APIError as e:
-                last_error = e
-                if e.code in (429, 500, 503):
-                    if attempt < max_retries - 1:
-                        wait = 2 * (attempt + 1)
-                        print(f"[{model}] {e.code} busy, retrying in {wait}s...")
-                        time.sleep(wait)
-                        continue
-                    print(f"[{model}] exhausted retries, trying fallback model...")
-                    break
-                raise
+    for attempt in range(max_retries):
+        try:
+            response = client.models.generate_content(
+                model=MODEL_ID,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    response_mime_type="application/json",
+                    response_schema=schema,
+                    temperature=0.1,
+                ),
+            )
+            if getattr(response, "parsed", None) is not None:
+                return response.parsed
+            return schema.model_validate_json(response.text)
+        except APIError as e:
+            last_error = e
+            if e.code in (429, 500, 503) and attempt < max_retries - 1:
+                wait = 2 * (attempt + 1)
+                print(f"[{MODEL_ID}] {e.code} busy, retrying in {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
     raise last_error
 
 
@@ -170,15 +144,16 @@ def evaluate_candidate(
     resume_text: str,
     rubric: RoleRubric,
     filename: str = "",
-    blind_mode: bool = False,
     weights: RubricWeights | None = None,
 ) -> CandidateEvaluation:
     weights = weights or RubricWeights()
-    text_for_llm = mask_pii_for_blind_screening(resume_text) if blind_mode else resume_text
 
     system_instruction = (
         "You are a strict, evidence-based HR recruiter agent. Evaluate the candidate resume "
         "ONLY against the provided RoleRubric.\n"
+        "- Extract candidate_name and candidate_email (exact email from resume, or empty string if missing).\n"
+        "- Write past_experience_summary: 2-4 crisp bullet points summarizing past roles/companies/projects, "
+        "tenure, and concrete outcomes.\n"
         "- Include EVERY skill from must_have_skills (tier='must_have') and nice_to_have_skills (tier='nice_to_have') "
         "in skill_breakdown.\n"
         "- For any skill marked 'matched' or 'partial', evidence_quote MUST be an EXACT, verbatim "
@@ -193,30 +168,24 @@ def evaluate_candidate(
     )
     prompt = (
         f"ROLE RUBRIC:\n{rubric.model_dump_json(indent=2)}\n\n"
-        f"RESUME FILE: {'[BLINDED]' if blind_mode else filename}\n"
-        f"RESUME TEXT:\n{text_for_llm}"
+        f"RESUME FILE: {filename}\n"
+        f"RESUME TEXT:\n{resume_text}"
     )
     evaluation = _call_structured(prompt, CandidateEvaluation, system_instruction)
-    evaluation.blind_mode_used = blind_mode
-
-    if blind_mode:
-        evaluation.candidate_name = f"Blind Candidate ({filename})"
-
-    return _verify_quotes_and_score(evaluation, text_for_llm, weights, rubric)
+    return _verify_quotes_and_score(evaluation, resume_text, weights, rubric)
 
 
 def evaluate_batch(
     resumes: list[tuple[str, str]],
     rubric: RoleRubric,
     max_workers: int = 4,
-    blind_mode: bool = False,
     weights: RubricWeights | None = None,
 ) -> list[CandidateEvaluation]:
     """resumes: list of (filename, resume_text). Returns list sorted by overall_score desc."""
     results: list[CandidateEvaluation] = []
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_map = {
-            executor.submit(evaluate_candidate, text, rubric, name, blind_mode, weights): name
+            executor.submit(evaluate_candidate, text, rubric, name, weights): name
             for name, text in resumes
             if text.strip()
         }

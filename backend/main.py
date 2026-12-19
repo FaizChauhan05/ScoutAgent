@@ -144,7 +144,6 @@ def _process_single_application(
     filename: str,
     resume_text: str,
     rubric: RoleRubric,
-    blind_mode: bool,
     weights: RubricWeights,
 ):
     set_application_status(eval_id, "processing")
@@ -154,7 +153,6 @@ def _process_single_application(
             resume_text=resume_text,
             rubric=rubric,
             filename=filename,
-            blind_mode=blind_mode,
             weights=weights,
         )
         eval_dict = evaluation.model_dump()
@@ -166,7 +164,6 @@ def _process_single_application(
             meta={
                 "role_title": role_title,
                 "batch_size": 1,
-                "blind_mode": blind_mode,
                 "unverified_quotes": evaluation.unverified_quote_count,
                 "dealbreakers_triggered": len(evaluation.triggered_dealbreakers),
                 "candidates": [
@@ -189,7 +186,6 @@ async def api_queue_role_screening(
     role_id: int,
     background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
-    blind_mode: bool = Form(True),
     must_have_weight: float = Form(0.70),
     nice_to_have_weight: float = Form(0.30),
     dealbreaker_penalty: int = Form(25),
@@ -224,7 +220,6 @@ async def api_queue_role_screening(
             filename,
             text,
             rubric,
-            blind_mode,
             weights,
         )
 

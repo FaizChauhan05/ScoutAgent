@@ -39,9 +39,17 @@ class SkillMatch(BaseModel):
 
 class CandidateEvaluation(BaseModel):
     candidate_name: str
+    candidate_email: str = Field(
+        default="",
+        description="Candidate email address extracted from resume text, or empty string if not found",
+    )
     overall_score: int = Field(default=0, description="Computed deterministically in Python (0-100)")
     verdict: Literal["Strong Interview", "Human Review", "Low Fit"] = "Human Review"
     one_line_summary: str
+    past_experience_summary: list[str] = Field(
+        default_factory=list,
+        description="2-4 concise bullets summarizing past roles, companies, tenure, and key impact",
+    )
     skill_breakdown: list[SkillMatch]
     triggered_dealbreakers: list[str] = Field(
         description="Dealbreakers from the rubric that this candidate clearly violates"
