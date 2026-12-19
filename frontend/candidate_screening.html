@@ -5,106 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Candidate Screening — ScoutAgent</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config">
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        'success': '#006A63',
-        'on-success': '#FFFFFF',
-        'success-container': '#D2F4EE',
-        'on-success-container': '#003733',
-        'warning': '#925200',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FFECD6',
-        'on-warning-container': '#4D2800',
-        'light-primary': '#903F00',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#B45309',
-        'light-on-primary-container': '#FFF1EB',
-        'light-secondary': '#006A63',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#99EFE5',
-        'light-on-secondary-container': '#003733',
-        'light-tertiary': '#005998',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#D2E4FF',
-        'light-on-tertiary-container': '#001D36',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAFAF9',
-        'light-on-background': '#231914',
-        'light-surface': '#FAFAF9',
-        'light-surface-dim': '#EAE7E4',
-        'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F3F0',
-        'light-surface-container': '#EFEDE9',
-        'light-surface-container-high': '#E7E4DF',
-        'light-surface-container-highest': '#DFDBD5',
-        'light-on-surface': '#231914',
-        'light-surface-variant': '#E7E4DF',
-        'light-on-surface-variant': '#564338',
-        'light-outline': '#7A6A60',
-        'light-outline-variant': '#D6CFC9',
-        'light-inverse-surface': '#3A2E28',
-        'light-inverse-on-surface': '#FFEDE5',
-        'light-inverse-primary': '#FFB68E',
+        'success-container': '#D2F4EE', 'on-success-container': '#003733',
+        'warning': '#925200', 'warning-container': '#FFECD6', 'on-warning-container': '#4D2800',
+        'light-primary': '#903F00', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#B45309',
+        'light-secondary': '#006A63', 'light-error': '#BA1A1A', 'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A', 'light-surface': '#FAFAF9',
+        'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F5F3F0',
+        'light-on-surface': '#231914', 'light-on-surface-variant': '#564338',
+        'light-outline': '#7A6A60', 'light-outline-variant': '#D6CFC9',
       },
-      borderRadius: {
-        'sm': '2px',
-        'DEFAULT': '4px',
-        'md': '6px',
-        'lg': '8px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '40px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
-      },
+      borderRadius: { 'sm': '2px', 'DEFAULT': '4px', 'md': '6px', 'lg': '8px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Instrument Sans"', 'sans-serif'], 'label': ['"Instrument Sans"', 'sans-serif'], 'mono': ['"Red Hat Mono"', 'monospace'] },
+      fontSize: { 'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }], 'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }], 'title-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }], 'body-lg': ['15px', { lineHeight: '23px' }], 'body-md': ['14px', { lineHeight: '21px' }], 'body-sm': ['13px', { lineHeight: '19px' }], 'label-lg': ['14px', { lineHeight: '18px', fontWeight: '600' }], 'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }], 'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }], 'mono-md': ['13px', { lineHeight: '19px', fontWeight: '500' }] },
     },
   },
 };
-</script>
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
-    }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -121,15 +50,17 @@ globalThis.tailwind.config = {
             <span class="font-headline text-title-lg text-light-on-surface">ScoutAgent</span>
           </a>
           <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
-            <a href="/candidate-screening" aria-current="page" class="py-5 border-b-2 border-light-primary text-light-primary font-label text-label-lg transition-colors"><span>Candidate Screening</span></a>
-            <a href="/role-portals" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors"><span>Role &amp; Portals</span></a>
-            <a href="/agent-detail" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors"><span>Agent Detail</span></a>
+            <a href="/candidate-screening" aria-current="page" class="py-5 border-b-2 border-light-primary text-light-primary font-label text-label-lg"><span>Candidate Screening</span></a>
+            <a href="/role-portals" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg"><span>Role &amp; Portals</span></a>
+            <a href="/agent-detail" class="py-5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg"><span>Agent Detail</span></a>
           </nav>
         </div>
         <div class="flex items-center gap-gutter-md">
-          <div class="hidden md:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded">
+          <div class="flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">work_outline</span>
-            <span id="header-role-title" class="font-label text-label-md text-light-on-surface">No Rubric Loaded</span>
+            <select id="role-selector" aria-label="Select active role" class="rounded border border-light-outline-variant bg-light-surface-container-low py-1 pl-2 pr-8 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="">No roles saved</option>
+            </select>
           </div>
           <button id="upload-resumes-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors disabled:opacity-60">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
@@ -144,12 +75,12 @@ globalThis.tailwind.config = {
         <div class="flex flex-wrap items-center gap-gutter-md">
           <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">RUBRIC: 70% Must-have · 30% Nice-to-have · −25 Dealbreaker</span>
           <span class="text-light-outline-variant" aria-hidden="true">|</span>
-          <span id="screened-count-label" class="font-mono text-label-sm text-light-secondary tabular-nums">0 candidates screened</span>
+          <span id="screened-count-label" class="font-mono text-label-sm text-light-secondary tabular-nums">0 candidates</span>
         </div>
-        <button type="button" id="blind-mode-toggle" aria-pressed="true" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded hover:border-light-outline transition-colors">
-          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" id="blind-mode-icon" aria-hidden="true">visibility_off</span>
-          <span class="font-mono text-label-sm text-light-on-surface" id="blind-mode-label">Blind Mode: ON</span>
-        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <label for="hr-email-input" class="font-mono text-label-sm text-light-on-surface-variant">HR Email:</label>
+          <input id="hr-email-input" type="email" placeholder="recruiter@company.com" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-xs font-body text-light-on-surface focus:border-light-primary focus:ring-0 w-52" />
+        </div>
       </div>
     </div>
 
@@ -158,10 +89,10 @@ globalThis.tailwind.config = {
         <div class="flex flex-col gap-gutter-xs">
           <h1 class="font-display text-display-lg text-light-on-surface">Candidate Shortlist</h1>
           <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
-            Evidence-verified evaluations ranked against your active rubric. Inspect matched skills, verbatim quotes, interview questions, and email drafts.
+            Evidence-verified evaluations segregated by role. Review past experience, matched skills, interview questions, and send Gmail invites in one click.
           </p>
         </div>
-        <div id="filter-bar" class="flex items-center gap-gutter-sm" role="group" aria-label="Filter candidates by verdict">
+        <div class="flex items-center gap-gutter-sm" role="group" aria-label="Filter candidates by verdict">
           <button type="button" data-verdict-filter="all" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md"><span>All</span></button>
           <button type="button" data-verdict-filter="Strong Interview" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md"><span>Strong Interview</span></button>
           <button type="button" data-verdict-filter="Human Review" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md"><span>Human Review</span></button>
@@ -171,54 +102,126 @@ globalThis.tailwind.config = {
 
       <section id="candidates-container" aria-label="Screened candidates" class="flex flex-col gap-gutter-lg">
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center">
-          <p class="font-title text-title-lg text-light-on-surface">No resumes screened yet</p>
-          <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">First build a rubric on <a href="/role-portals" class="text-light-primary underline">Role &amp; Portals</a>, then click <strong>Upload resumes</strong> to evaluate PDF or TXT files in parallel.</p>
+          <p class="font-title text-title-lg text-light-on-surface">No resumes screened for this role yet</p>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Create a role on <a href="/role-portals" class="text-light-primary underline">Role &amp; Portals</a> or select one above, then click <strong>Upload resumes</strong>.</p>
         </div>
       </section>
     </main>
   </div>
 
   <script>
+    var roles = [];
+    var activeRoleId = null;
     var currentResults = [];
     var activeFilter = 'all';
+    var pollTimer = null;
+
+    var hrInput = document.getElementById('hr-email-input');
+    hrInput.value = localStorage.getItem('scout_hr_email') || '';
+    hrInput.addEventListener('input', function () {
+      localStorage.setItem('scout_hr_email', this.value.trim());
+    });
 
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function isBlindOn() {
-      return document.getElementById('blind-mode-toggle').getAttribute('aria-pressed') === 'true';
+    function buildGmailUrl(toEmail, subject, body) {
+      var hrEmail = (hrInput.value || '').trim();
+      var params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: toEmail || '',
+        su: subject || '',
+        body: body || ''
+      });
+      if (hrEmail) params.set('authuser', hrEmail);
+      return 'https://mail.google.com/mail/?' + params.toString();
     }
 
-    function hydrateRole() {
-      var raw = localStorage.getItem('scout_rubric');
-      if (!raw) return null;
+    async function loadRoles() {
       try {
-        var r = JSON.parse(raw);
-        if (r.role_title) document.getElementById('header-role-title').textContent = r.role_title;
-        return r;
-      } catch (e) { return null; }
+        var res = await fetch('/api/roles');
+        if (!res.ok) return;
+        roles = await res.json();
+        var sel = document.getElementById('role-selector');
+        if (!roles.length) {
+          sel.innerHTML = '<option value="">No roles saved</option>';
+          return;
+        }
+        sel.innerHTML = roles.map(function (r) {
+          return '<option value="' + r.id + '">' + esc(r.role_title) + ' (' + r.candidate_count + ')</option>';
+        }).join('');
+        var savedId = localStorage.getItem('scout_active_role_id');
+        if (savedId && roles.some(function (r) { return String(r.id) === savedId; })) {
+          sel.value = savedId;
+          activeRoleId = Number(savedId);
+        } else {
+          activeRoleId = roles[0].id;
+          sel.value = String(activeRoleId);
+        }
+        await loadCandidates();
+      } catch (e) {}
+    }
+
+    async function loadCandidates() {
+      if (!activeRoleId) return;
+      try {
+        var res = await fetch('/api/roles/' + activeRoleId + '/candidates');
+        if (!res.ok) return;
+        currentResults = await res.json();
+        renderCandidates();
+
+        var hasPending = currentResults.some(function (c) {
+          return c.status === 'queued' || c.status === 'processing';
+        });
+        if (pollTimer) clearTimeout(pollTimer);
+        if (hasPending) {
+          pollTimer = setTimeout(loadCandidates, 2000);
+        }
+      } catch (e) {}
     }
 
     function renderCandidates() {
       var container = document.getElementById('candidates-container');
-      var blind = isBlindOn();
+      var activeRole = roles.find(function (r) { return r.id === activeRoleId; });
+      var roleTitle = activeRole ? activeRole.role_title : 'Open Role';
       var list = activeFilter === 'all' ? currentResults : currentResults.filter(function (c) { return c.verdict === activeFilter; });
-      document.getElementById('screened-count-label').textContent = currentResults.length + ' candidate' + (currentResults.length === 1 ? '' : 's') + ' screened · Sorted by score';
 
-      if (!currentResults.length) return;
+      document.getElementById('screened-count-label').textContent = currentResults.length + ' candidate' + (currentResults.length === 1 ? '' : 's') + ' · Sorted by score';
+
+      if (!currentResults.length) {
+        container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center"><p class="font-title text-title-lg text-light-on-surface">No resumes screened for ' + esc(roleTitle) + '</p><p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Click <strong>Upload resumes</strong> to queue PDF or TXT files for background screening.</p></div>';
+        return;
+      }
       if (!list.length) {
         container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg text-center text-body-md text-light-on-surface-variant">No candidates match this filter.</div>';
         return;
       }
 
       container.innerHTML = list.map(function (c, idx) {
-        var displayName = blind ? ('Candidate #' + (idx + 1)) : c.candidate_name;
-        var initials = blind ? ('B' + (idx + 1)) : (c.candidate_name || 'C').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+        if (c.status === 'queued' || c.status === 'processing') {
+          return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex items-center justify-between gap-gutter-md">' +
+            '<div><h2 class="font-headline text-headline-md text-light-on-surface">' + esc(c.filename) + '</h2>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant mt-1">' + esc(c.one_line_summary) + '</p></div>' +
+            '<span class="px-gutter-sm py-1 rounded-sm bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container uppercase">' + esc(c.status) + '...</span></article>';
+        }
+        if (c.status === 'failed') {
+          return '<article class="bg-light-surface-container-lowest border border-light-error rounded p-gutter-lg flex items-center justify-between gap-gutter-md">' +
+            '<div><h2 class="font-headline text-headline-md text-light-error">' + esc(c.filename) + '</h2>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant mt-1">' + esc(c.error_msg || 'Evaluation failed') + '</p></div>' +
+            '<span class="px-gutter-sm py-1 rounded-sm bg-light-error-container border border-light-error font-mono text-label-sm text-light-on-error-container uppercase">Failed</span></article>';
+        }
+
+        var initials = (c.candidate_name || 'C').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
         var isStrong = c.verdict === 'Strong Interview';
         var isReview = c.verdict === 'Human Review';
         var badgeCls = isStrong ? 'bg-success-container text-on-success-container border-light-secondary' : (isReview ? 'bg-warning-container text-on-warning-container border-warning' : 'bg-light-error-container text-light-on-error-container border-light-error');
         var scoreCls = isStrong ? 'text-light-secondary' : (isReview ? 'text-warning' : 'text-light-error');
+
+        var expBullets = (c.past_experience_summary || []).length
+          ? '<ul class="list-disc list-inside space-y-1 font-body text-body-sm text-light-on-surface">' + c.past_experience_summary.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>'
+          : '<p class="font-body text-body-sm text-light-on-surface-variant">No past experience bullets extracted.</p>';
 
         var skillsHtml = (c.skill_breakdown || []).map(function (s) {
           var stCls = s.status === 'matched' ? 'bg-success-container text-on-success-container border-light-secondary' : (s.status === 'partial' ? 'bg-warning-container text-on-warning-container border-warning' : 'bg-light-error-container text-light-on-error-container border-light-error');
@@ -235,18 +238,26 @@ globalThis.tailwind.config = {
           return '<li class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex items-start gap-gutter-md"><span class="font-mono text-mono-md text-light-primary shrink-0">Q' + (qi + 1) + '</span><p class="font-body text-body-md text-light-on-surface">' + esc(q) + '</p></li>';
         }).join('');
 
+        var inviteSubject = 'Interview Invitation — ' + roleTitle;
+        var rejectSubject = 'Update on your ' + roleTitle + ' application';
+        var inviteUrl = buildGmailUrl(c.candidate_email, inviteSubject, c.outreach_email);
+        var rejectUrl = buildGmailUrl(c.candidate_email, rejectSubject, c.rejection_email);
+        var emailBadge = c.candidate_email ? '<span class="font-mono text-label-sm text-light-on-surface-variant">' + esc(c.candidate_email) + '</span>' : '<span class="font-mono text-label-sm text-light-outline">No email found</span>';
+
         return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">' +
           '<details ' + (idx === 0 ? 'open' : '') + '>' +
           '<summary class="p-gutter-lg flex flex-wrap items-start justify-between gap-gutter-lg border-b border-light-outline-variant cursor-pointer list-none">' +
           '<div class="flex items-start gap-gutter-md min-w-0 flex-1">' +
           '<div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 border ' + badgeCls + '"><span class="font-headline text-title-lg">' + esc(initials) + '</span></div>' +
           '<div class="flex flex-col gap-gutter-xs min-w-0">' +
-          '<div class="flex flex-wrap items-center gap-gutter-sm"><h2 class="font-headline text-headline-md text-light-on-surface">' + esc(displayName) + '</h2><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm ' + badgeCls + '">' + esc(c.verdict) + '</span></div>' +
+          '<div class="flex flex-wrap items-center gap-gutter-sm"><h2 class="font-headline text-headline-md text-light-on-surface">' + esc(c.candidate_name) + '</h2><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm ' + badgeCls + '">' + esc(c.verdict) + '</span>' + emailBadge + '</div>' +
           '<p class="font-body text-body-md text-light-on-surface-variant max-w-prose">' + esc(c.one_line_summary) + '</p>' +
           '</div></div>' +
           '<div class="text-right shrink-0"><div class="font-display text-display-lg tabular-nums leading-none ' + scoreCls + '">' + c.overall_score + '</div><div class="font-mono text-label-sm text-light-outline">/ 100 MATCH</div></div>' +
           '</summary>' +
           '<div class="p-gutter-lg flex flex-col gap-gutter-lg">' +
+          '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded">' +
+          '<div class="font-mono text-label-sm text-light-primary mb-2">PAST EXPERIENCE SUMMARY</div>' + expBullets + '</div>' +
           '<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">' +
           '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded"><span class="font-mono text-label-sm text-light-error">DEALBREAKERS</span><div class="font-body text-body-sm mt-1">' + esc((c.triggered_dealbreakers || []).join('; ') || '0 triggered') + '</div></div>' +
           '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded"><span class="font-mono text-label-sm text-warning">RED FLAGS</span><div class="font-body text-body-sm mt-1">' + esc((c.red_flags || []).join('; ') || 'None detected') + '</div></div>' +
@@ -255,48 +266,51 @@ globalThis.tailwind.config = {
           '<div><h3 class="font-title text-title-lg text-light-on-surface mb-gutter-sm">Evidence-Grounded Skill Breakdown</h3><div class="flex flex-col divide-y divide-light-outline-variant border border-light-outline-variant rounded">' + skillsHtml + '</div></div>' +
           '<div><h3 class="font-title text-title-lg text-light-on-surface mb-gutter-sm">Tailored Interview Questions</h3><ol class="flex flex-col gap-gutter-sm">' + qsHtml + '</ol></div>' +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">' +
-          '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded"><div class="font-mono text-label-sm text-light-secondary mb-1">OUTREACH EMAIL DRAFT</div><p class="font-body text-body-sm whitespace-pre-line">' + esc(c.outreach_email) + '</p></div>' +
-          '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded"><div class="font-mono text-label-sm text-light-outline mb-1">REJECTION EMAIL DRAFT</div><p class="font-body text-body-sm whitespace-pre-line">' + esc(c.rejection_email) + '</p></div>' +
+          '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-mono text-label-sm text-light-secondary">OUTREACH EMAIL DRAFT</span>' +
+          '<a href="' + esc(inviteUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-secondary text-white font-label text-label-sm hover:opacity-90">' +
+          '<span class="material-symbols-outlined text-[14px]">mail</span><span>Open in Gmail</span></a></div>' +
+          '<p class="font-body text-body-sm whitespace-pre-line">' + esc(c.outreach_email) + '</p></div>' +
+          '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-center justify-between gap-2"><span class="font-mono text-label-sm text-light-outline">REJECTION EMAIL DRAFT</span>' +
+          '<a href="' + esc(rejectUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">' +
+          '<span class="material-symbols-outlined text-[14px]">mail</span><span>Open in Gmail</span></a></div>' +
+          '<p class="font-body text-body-sm whitespace-pre-line">' + esc(c.rejection_email) + '</p></div>' +
           '</div>' +
           '</div></details></article>';
       }).join('');
     }
 
-    hydrateRole();
-    var savedResults = localStorage.getItem('scout_results');
-    if (savedResults) { try { currentResults = JSON.parse(savedResults); renderCandidates(); } catch (e) {} }
+    document.getElementById('role-selector').addEventListener('change', function () {
+      activeRoleId = this.value ? Number(this.value) : null;
+      if (activeRoleId) localStorage.setItem('scout_active_role_id', String(activeRoleId));
+      loadCandidates();
+    });
 
     document.getElementById('upload-resumes-btn').addEventListener('click', function () {
-      if (!hydrateRole()) return alert('Build a Role Rubric on the Role & Portals page first.');
+      if (!activeRoleId) return alert('Create a role on the Role & Portals page first.');
       document.getElementById('hidden-file-input').click();
     });
 
     document.getElementById('hidden-file-input').addEventListener('change', async function () {
       var files = this.files;
-      if (!files || !files.length) return;
-      var rubric = hydrateRole();
-      if (!rubric) return;
-
+      if (!files || !files.length || !activeRoleId) return;
       var btn = document.getElementById('upload-resumes-btn');
       var label = document.getElementById('upload-btn-label');
       var orig = label.textContent;
       btn.disabled = true;
-      label.textContent = 'Screening...';
+      label.textContent = 'Queueing...';
 
       var fd = new FormData();
       for (var i = 0; i < files.length; i++) fd.append('files', files[i]);
-      fd.append('rubric_json', JSON.stringify(rubric));
-      fd.append('blind_mode', isBlindOn());
       fd.append('must_have_weight', '0.70');
       fd.append('nice_to_have_weight', '0.30');
       fd.append('dealbreaker_penalty', '25');
 
       try {
-        var res = await fetch('/api/screen-batch', { method: 'POST', body: fd });
-        if (!res.ok) throw new Error((await res.json()).detail || 'Screening failed');
-        currentResults = await res.json();
-        localStorage.setItem('scout_results', JSON.stringify(currentResults));
-        renderCandidates();
+        var res = await fetch('/api/roles/' + activeRoleId + '/screen', { method: 'POST', body: fd });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Failed to queue screening');
+        await loadCandidates();
       } catch (err) {
         alert('Error: ' + err.message);
       } finally {
@@ -304,14 +318,6 @@ globalThis.tailwind.config = {
         label.textContent = orig;
         this.value = '';
       }
-    });
-
-    document.getElementById('blind-mode-toggle').addEventListener('click', function () {
-      var nextOn = !isBlindOn();
-      this.setAttribute('aria-pressed', String(nextOn));
-      document.getElementById('blind-mode-label').textContent = nextOn ? 'Blind Mode: ON' : 'Blind Mode: OFF';
-      document.getElementById('blind-mode-icon').textContent = nextOn ? 'visibility_off' : 'visibility';
-      renderCandidates();
     });
 
     document.querySelectorAll('.verdict-filter-btn').forEach(function (btn) {
@@ -329,6 +335,8 @@ globalThis.tailwind.config = {
         renderCandidates();
       });
     });
+
+    loadRoles();
   </script>
 </body>
 </html>

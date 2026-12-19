@@ -165,7 +165,7 @@ globalThis.tailwind.config = {
           </div>
           <h1 class="font-display text-display-lg text-light-on-surface">ScoutAgent Pipeline Detail</h1>
           <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
-            Inspect model routing, deterministic quote verification, PII blind-mode scrubbing, and structured output traces for the active screening run.
+            Inspect model routing, deterministic quote verification, and structured output traces for the active screening run.
           </p>
         </div>
 
@@ -184,22 +184,22 @@ globalThis.tailwind.config = {
 
       <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
         <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
-          <header class="flex items-center justify-between gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
             <h2 class="font-title text-title-lg text-light-on-surface">Model Routing</h2>
             <span class="font-mono text-label-sm text-light-secondary">temp 0.1</span>
-          </header>
-          <div class="flex flex-col gap-gutter-xs">
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
             <div class="flex items-center justify-between font-body text-body-sm">
-              <span class="text-light-on-surface-variant">Primary</span>
-              <span id="model-primary" class="font-mono text-mono-md text-light-on-surface">gemini-3.5-flash-lite</span>
+                <span class="text-light-on-surface-variant">Primary</span>
+                <span id="model-primary" class="font-mono text-mono-md text-light-on-surface">gemini-3.5-flash-lite</span>
             </div>
             <div class="flex items-center justify-between font-body text-body-sm">
-              <span class="text-light-on-surface-variant">Fallback (429/500/503)</span>
-              <span id="model-fallback" class="font-mono text-mono-md text-light-on-surface">gemini-2.5-flash</span>
+                <span class="text-light-on-surface-variant">Fallback</span>
+                <span class="font-mono text-mono-md text-light-outline">Disabled</span>
             </div>
             <div class="flex items-center justify-between font-body text-body-sm">
-              <span class="text-light-on-surface-variant">Max Retries</span>
-              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3 (2s / 4s / 6s)</span>
+                <span class="text-light-on-surface-variant">Max Retries</span>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">3 (2s / 4s / 6s)</span>
             </div>
           </div>
         </article>
@@ -227,11 +227,11 @@ globalThis.tailwind.config = {
 
         <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
           <header class="flex items-center justify-between gap-gutter-sm">
-            <h2 class="font-title text-title-lg text-light-on-surface">Blind Mode Scrubbing</h2>
-            <span class="font-mono text-label-sm text-light-outline">PII Guard</span>
+            <h2 class="font-title text-title-lg text-light-on-surface">Contact &amp; Experience</h2>
+            <span class="font-mono text-label-sm text-light-secondary">Auto-Extract</span>
           </header>
           <p class="font-body text-body-sm text-light-on-surface-variant">
-            Replaces emails, phone numbers, LinkedIn/GitHub URLs, graduation years (1980–2029), and top-line candidate name headers before LLM inference.
+            Extracts candidate email (with regex fallback) and 2–4 past experience bullets to power one-click Gmail outreach and fast recruiter triage.
           </p>
         </article>
       </section>
@@ -352,7 +352,6 @@ globalThis.tailwind.config = {
         if (!res.ok) return;
         var data = await res.json();
         if (data.primary_model) document.getElementById('model-primary').textContent = data.primary_model;
-        if (data.fallback_model) document.getElementById('model-fallback').textContent = data.fallback_model;
 
         var latestBatch = (data.recent_runs || []).find(function (r) { return r.action === 'evaluate_batch'; });
         if (!latestBatch) return;

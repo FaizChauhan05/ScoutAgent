@@ -55,5 +55,4 @@ class CandidateEvaluation(BaseModel):
     )
     outreach_email: str = Field(description="Personalized interview invite email for strong/review fits")
     rejection_email: str = Field(description="Polite, constructive rejection draft for low fits")
-    blind_mode_used: bool = False
     unverified_quote_count: int = 0

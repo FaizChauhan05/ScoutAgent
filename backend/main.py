@@ -5,20 +5,30 @@ from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
-from backend.agent import build_role_package, evaluate_batch
+from backend.agent import build_role_package, evaluate_batch, evaluate_candidate
+from backend.db import (
+    create_application,
+    create_role,
+    get_role,
+    init_db,
+    list_candidates_for_role,
+    list_roles,
+    save_evaluation_result,
+    set_application_status,
+)
 from backend.parser import extract_text_from_bytes
 from backend.schema import CandidateEvaluation, RolePackage, RoleRubric, RubricWeights
 
-app = FastAPI(title="ScoutAgent API", version="1.0.0")
+app = FastAPI(title="ScoutAgent API", version="2.0.0")
+init_db()
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
-# In-memory ring buffer of recent backend agent executions for /agent-detail
 AGENT_TRACES = deque(maxlen=50)
 
 
@@ -61,7 +71,7 @@ def serve_agent_detail():
     return FileResponse(FRONTEND_DIR / "agent_detail.html")
 
 
-# --- API Routes ---
+# --- Health & Telemetry ---
 @app.get("/api/health")
 def health_check():
     return {"status": "ok"}
@@ -71,100 +81,150 @@ def health_check():
 def get_agent_telemetry():
     return {
         "primary_model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-        "fallback_model": os.getenv("GEMINI_FALLBACK_MODEL", "gemini-2.5-flash"),
         "recent_runs": list(AGENT_TRACES),
     }
 
 
-@app.post("/api/role-package", response_model=RolePackage)
+# --- Role Management (SQLite) ---
+@app.get("/api/roles")
+def api_list_roles():
+    return list_roles()
+
+
+@app.get("/api/roles/{role_id}")
+def api_get_role(role_id: int):
+    role = get_role(role_id)
+    if not role:
+        raise HTTPException(status_code=404, detail="Role not found")
+    return role
+
+
+@app.post("/api/role-package")
 def api_role_package(payload: RolePackageRequest):
     if not payload.jd_text.strip():
         raise HTTPException(status_code=400, detail="jd_text cannot be empty")
     t0 = time.perf_counter()
     try:
         result = build_role_package(payload.jd_text)
+        data = result.model_dump()
+        role_id = create_role(payload.jd_text, data)
+        data["id"] = role_id
         duration_ms = round((time.perf_counter() - t0) * 1000)
         record_trace(
             action="build_role_package",
             duration_ms=duration_ms,
             meta={
+                "role_id": role_id,
                 "role_title": result.rubric.role_title,
                 "must_have_count": len(result.rubric.must_have_skills),
                 "nice_to_have_count": len(result.rubric.nice_to_have_skills),
                 "platform_count": len(result.recommended_platforms),
             },
         )
-        return result
+        return data
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to build role package: {e}")
 
 
-@app.post("/api/screen-batch", response_model=list[CandidateEvaluation])
-async def api_screen_batch(
+# --- Event-Driven Screening Worker ---
+def _process_single_application(
+    eval_id: int,
+    role_title: str,
+    filename: str,
+    resume_text: str,
+    rubric: RoleRubric,
+    blind_mode: bool,
+    weights: RubricWeights,
+):
+    set_application_status(eval_id, "processing")
+    t0 = time.perf_counter()
+    try:
+        evaluation = evaluate_candidate(
+            resume_text=resume_text,
+            rubric=rubric,
+            filename=filename,
+            blind_mode=blind_mode,
+            weights=weights,
+        )
+        eval_dict = evaluation.model_dump()
+        save_evaluation_result(eval_id, eval_dict)
+        duration_ms = round((time.perf_counter() - t0) * 1000)
+        record_trace(
+            action="evaluate_batch",
+            duration_ms=duration_ms,
+            meta={
+                "role_title": role_title,
+                "batch_size": 1,
+                "blind_mode": blind_mode,
+                "unverified_quotes": evaluation.unverified_quote_count,
+                "dealbreakers_triggered": len(evaluation.triggered_dealbreakers),
+                "candidates": [
+                    {
+                        "name": evaluation.candidate_name,
+                        "score": evaluation.overall_score,
+                        "verdict": evaluation.verdict,
+                        "unverified_quotes": evaluation.unverified_quote_count,
+                        "dealbreakers": len(evaluation.triggered_dealbreakers),
+                    }
+                ],
+            },
+        )
+    except Exception as e:
+        set_application_status(eval_id, "failed", str(e))
+
+
+@app.post("/api/roles/{role_id}/screen", status_code=202)
+async def api_queue_role_screening(
+    role_id: int,
+    background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
-    rubric_json: str = Form(...),
-    blind_mode: bool = Form(False),
+    blind_mode: bool = Form(True),
     must_have_weight: float = Form(0.70),
     nice_to_have_weight: float = Form(0.30),
     dealbreaker_penalty: int = Form(25),
 ):
-    try:
-        rubric = RoleRubric.model_validate(json.loads(rubric_json))
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Invalid rubric_json: {e}")
+    role = get_role(role_id)
+    if not role:
+        raise HTTPException(status_code=404, detail="Role not found")
 
+    rubric = RoleRubric.model_validate(role["rubric"])
     weights = RubricWeights(
         must_have_weight=must_have_weight,
         nice_to_have_weight=nice_to_have_weight,
         dealbreaker_penalty=dealbreaker_penalty,
     )
 
-    resumes: list[tuple[str, str]] = []
+    queued_ids = []
     for f in files:
         raw_bytes = await f.read()
+        filename = f.filename or "resume.txt"
         try:
-            text = extract_text_from_bytes(f.filename or "resume.txt", raw_bytes)
+            text = extract_text_from_bytes(filename, raw_bytes)
         except Exception:
             continue
-        if text.strip():
-            resumes.append((f.filename or "resume.txt", text))
+        if not text.strip():
+            continue
+        eval_id = create_application(role_id, filename)
+        queued_ids.append(eval_id)
+        background_tasks.add_task(
+            _process_single_application,
+            eval_id,
+            role["role_title"],
+            filename,
+            text,
+            rubric,
+            blind_mode,
+            weights,
+        )
 
-    if not resumes:
+    if not queued_ids:
         raise HTTPException(status_code=400, detail="No readable resume text found in uploaded files")
 
-    t0 = time.perf_counter()
-    try:
-        results = evaluate_batch(resumes, rubric, blind_mode=blind_mode, weights=weights)
-        duration_ms = round((time.perf_counter() - t0) * 1000)
+    return {"role_id": role_id, "queued_count": len(queued_ids), "application_ids": queued_ids}
 
-        total_quotes = sum(
-            1 for c in results for s in c.skill_breakdown if s.status != "missing"
-        )
-        unverified_quotes = sum(c.unverified_quote_count for c in results)
-        dealbreakers_triggered = sum(len(c.triggered_dealbreakers) for c in results)
 
-        record_trace(
-            action="evaluate_batch",
-            duration_ms=duration_ms,
-            meta={
-                "role_title": rubric.role_title,
-                "batch_size": len(results),
-                "blind_mode": blind_mode,
-                "total_quotes_checked": total_quotes,
-                "unverified_quotes": unverified_quotes,
-                "dealbreakers_triggered": dealbreakers_triggered,
-                "candidates": [
-                    {
-                        "name": c.candidate_name,
-                        "score": c.overall_score,
-                        "verdict": c.verdict,
-                        "unverified_quotes": c.unverified_quote_count,
-                        "dealbreakers": len(c.triggered_dealbreakers),
-                    }
-                    for c in results
-                ],
-            },
-        )
-        return results
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Screening failed: {e}")
+@app.get("/api/roles/{role_id}/candidates")
+def api_list_role_candidates(role_id: int):
+    if not get_role(role_id):
+        raise HTTPException(status_code=404, detail="Role not found")
+    return list_candidates_for_role(role_id)
