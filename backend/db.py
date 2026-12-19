@@ -9,6 +9,7 @@ DB_PATH = Path(__file__).resolve().parent.parent / "scoutagent.db"
 def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
@@ -37,10 +38,20 @@ def init_db():
                 status TEXT NOT NULL DEFAULT 'queued',
                 evaluation_json TEXT,
                 error_msg TEXT,
+                recruiter_stage TEXT NOT NULL DEFAULT 'New',
+                recruiter_note TEXT DEFAULT '',
                 created_at TEXT NOT NULL,
                 FOREIGN KEY (role_id) REFERENCES roles (id) ON DELETE CASCADE
             )
         """)
+        try:
+            conn.execute("ALTER TABLE evaluations ADD COLUMN recruiter_stage TEXT NOT NULL DEFAULT 'New'")
+        except sqlite3.OperationalError:
+            pass
+        try:
+            conn.execute("ALTER TABLE evaluations ADD COLUMN recruiter_note TEXT DEFAULT ''")
+        except sqlite3.OperationalError:
+            pass
         conn.commit()
 
 
@@ -158,6 +169,38 @@ def save_evaluation_result(eval_id: int, evaluation: dict):
         conn.commit()
 
 
+def update_evaluation_stage(eval_id: int, stage: str, note: str | None = None) -> bool:
+    with get_conn() as conn:
+        if note is None:
+            cur = conn.execute(
+                "UPDATE evaluations SET recruiter_stage = ? WHERE id = ?",
+                (stage, eval_id),
+            )
+        else:
+            cur = conn.execute(
+                "UPDATE evaluations SET recruiter_stage = ?, recruiter_note = ? WHERE id = ?",
+                (stage, note, eval_id),
+            )
+        conn.commit()
+        return cur.rowcount > 0
+
+
+def delete_role(role_id: int) -> bool:
+    with get_conn() as conn:
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute("DELETE FROM evaluations WHERE role_id = ?", (role_id,))
+        cur = conn.execute("DELETE FROM roles WHERE id = ?", (role_id,))
+        conn.commit()
+        return cur.rowcount > 0
+
+
+def delete_evaluation(eval_id: int) -> bool:
+    with get_conn() as conn:
+        cur = conn.execute("DELETE FROM evaluations WHERE id = ?", (eval_id,))
+        conn.commit()
+        return cur.rowcount > 0
+
+
 def list_candidates_for_role(role_id: int) -> list[dict]:
     with get_conn() as conn:
         rows = conn.execute(
@@ -195,5 +238,7 @@ def list_candidates_for_role(role_id: int) -> list[dict]:
                 "verdict": row["status"].capitalize(),
                 "one_line_summary": "Waiting for background screening worker..." if row["status"] == "queued" else "Evaluating resume against role rubric...",
             })
+        item["recruiter_stage"] = row["recruiter_stage"] or "New"
+        item["recruiter_note"] = row["recruiter_note"] or ""
         out.append(item)
     return out

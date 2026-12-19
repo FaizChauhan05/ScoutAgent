@@ -61,6 +61,7 @@ globalThis.tailwind.config = {
             <select id="role-selector" aria-label="Select active role" class="rounded border border-light-outline-variant bg-light-surface-container-low py-1 pl-2 pr-8 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-0">
               <option value="">No roles saved</option>
             </select>
+            <button id="delete-role-btn" type="button" title="Delete active role" disabled class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant hover:text-light-error hover:border-light-error transition-colors whitespace-nowrap disabled:opacity-40">Delete role</button>
           </div>
           <button id="upload-resumes-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary hover:bg-light-primary-container transition-colors disabled:opacity-60">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
@@ -77,7 +78,9 @@ globalThis.tailwind.config = {
           <span class="text-light-outline-variant" aria-hidden="true">|</span>
           <span id="screened-count-label" class="font-mono text-label-sm text-light-secondary tabular-nums">0 candidates</span>
         </div>
-        <div class="flex items-center gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-load-demo class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm transition-colors disabled:opacity-60">Load demo data</button>
+          <span class="text-light-outline-variant" aria-hidden="true">|</span>
           <label for="hr-email-input" class="font-mono text-label-sm text-light-on-surface-variant">HR Email:</label>
           <input id="hr-email-input" type="email" placeholder="recruiter@company.com" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 text-xs font-body text-light-on-surface focus:border-light-primary focus:ring-0 w-52" />
         </div>
@@ -92,11 +95,15 @@ globalThis.tailwind.config = {
             Evidence-verified evaluations segregated by role. Review past experience, matched skills, interview questions, and send Gmail invites in one click.
           </p>
         </div>
-        <div class="flex items-center gap-gutter-sm" role="group" aria-label="Filter candidates by verdict">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter candidates by verdict">
           <button type="button" data-verdict-filter="all" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md"><span>All</span></button>
           <button type="button" data-verdict-filter="Strong Interview" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md"><span>Strong Interview</span></button>
           <button type="button" data-verdict-filter="Human Review" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md"><span>Human Review</span></button>
           <button type="button" data-verdict-filter="Low Fit" class="verdict-filter-btn px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md"><span>Low Fit</span></button>
+          <button id="export-csv-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Export CSV</span>
+          </button>
         </div>
       </div>
 
@@ -104,6 +111,9 @@ globalThis.tailwind.config = {
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center">
           <p class="font-title text-title-lg text-light-on-surface">No resumes screened for this role yet</p>
           <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Create a role on <a href="/role-portals" class="text-light-primary underline">Role &amp; Portals</a> or select one above, then click <strong>Upload resumes</strong>.</p>
+          <div class="mt-gutter-md">
+            <button type="button" data-load-demo class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-md transition-colors disabled:opacity-60">Load demo data</button>
+          </div>
         </div>
       </section>
     </main>
@@ -139,37 +149,118 @@ globalThis.tailwind.config = {
       return 'https://mail.google.com/mail/?' + params.toString();
     }
 
-    async function loadRoles() {
+    var RECRUITER_STAGES = ['New', 'Shortlisted', 'Interview Scheduled', 'Rejected'];
+
+    function syncRoleButtons() {
+      var delBtn = document.getElementById('delete-role-btn');
+      if (delBtn) delBtn.disabled = !activeRoleId;
+    }
+
+    function csvCell(val) {
+      var s = String(val ?? '');
+      if (/[",\n\r]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function exportShortlistCsv() {
+      var activeRole = roles.find(function (r) { return r.id === activeRoleId; });
+      var roleTitle = activeRole ? activeRole.role_title : 'role';
+      var roleSlug = roleTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'role';
+      var pool = activeFilter === 'all' ? currentResults : currentResults.filter(function (c) { return c.verdict === activeFilter; });
+      var completed = pool.filter(function (c) { return c.status === 'completed'; });
+      if (!completed.length) {
+        alert('No completed candidates available to export.');
+        return;
+      }
+
+      var headers = ['Rank', 'Name', 'Email', 'Score', 'Verdict', 'Stage', 'Note', 'Past Experience', 'Dealbreakers', 'Red Flags', 'Summary'];
+      var rows = [headers.map(csvCell).join(',')];
+      completed.forEach(function (c, i) {
+        rows.push([
+          i + 1,
+          c.candidate_name || c.filename || '',
+          c.candidate_email || '',
+          c.overall_score ?? 0,
+          c.verdict || '',
+          c.recruiter_stage || 'New',
+          c.recruiter_note || '',
+          (c.past_experience_summary || []).join(' | '),
+          (c.triggered_dealbreakers || []).join('; '),
+          (c.red_flags || []).join('; '),
+          c.one_line_summary || ''
+        ].map(csvCell).join(','));
+      });
+
+      var blob = new Blob([rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'scoutagent_' + roleSlug + '_shortlist.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function updateRoleOptionCount() {
+      var activeRole = roles.find(function (r) { return r.id === activeRoleId; });
+      if (activeRole) activeRole.candidate_count = currentResults.length;
+      var sel = document.getElementById('role-selector');
+      if (sel && roles.length) {
+        var currentVal = sel.value;
+        sel.innerHTML = roles.map(function (r) {
+          return '<option value="' + r.id + '">' + esc(r.role_title) + ' (' + r.candidate_count + ')</option>';
+        }).join('');
+        sel.value = currentVal;
+      }
+    }
+
+    async function loadRoles(preferredRoleId) {
       try {
         var res = await fetch('/api/roles');
         if (!res.ok) return;
         roles = await res.json();
         var sel = document.getElementById('role-selector');
         if (!roles.length) {
+          activeRoleId = null;
+          currentResults = [];
+          localStorage.removeItem('scout_active_role_id');
           sel.innerHTML = '<option value="">No roles saved</option>';
+          if (pollTimer) clearTimeout(pollTimer);
+          syncRoleButtons();
+          renderCandidates();
           return;
         }
         sel.innerHTML = roles.map(function (r) {
           return '<option value="' + r.id + '">' + esc(r.role_title) + ' (' + r.candidate_count + ')</option>';
         }).join('');
-        var savedId = localStorage.getItem('scout_active_role_id');
-        if (savedId && roles.some(function (r) { return String(r.id) === savedId; })) {
-          sel.value = savedId;
-          activeRoleId = Number(savedId);
+        var targetId = preferredRoleId ? String(preferredRoleId) : localStorage.getItem('scout_active_role_id');
+        if (targetId && roles.some(function (r) { return String(r.id) === targetId; })) {
+          sel.value = targetId;
+          activeRoleId = Number(targetId);
         } else {
           activeRoleId = roles[0].id;
           sel.value = String(activeRoleId);
         }
+        localStorage.setItem('scout_active_role_id', String(activeRoleId));
+        syncRoleButtons();
         await loadCandidates();
       } catch (e) {}
     }
 
     async function loadCandidates() {
-      if (!activeRoleId) return;
+      if (!activeRoleId) {
+        currentResults = [];
+        renderCandidates();
+        return;
+      }
       try {
         var res = await fetch('/api/roles/' + activeRoleId + '/candidates');
         if (!res.ok) return;
         currentResults = await res.json();
+        updateRoleOptionCount();
         renderCandidates();
 
         var hasPending = currentResults.some(function (c) {
@@ -182,6 +273,91 @@ globalThis.tailwind.config = {
       } catch (e) {}
     }
 
+    async function seedDemoData(btn) {
+      var allBtns = document.querySelectorAll('[data-load-demo]');
+      var origText = btn ? btn.textContent : 'Load demo data';
+      allBtns.forEach(function (b) { b.disabled = true; });
+      if (btn) btn.textContent = 'Loading...';
+      try {
+        var res = await fetch('/api/seed-demo', { method: 'POST' });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Failed to load demo data');
+        var data = await res.json();
+        await loadRoles(data.role_id);
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        allBtns.forEach(function (b) { b.disabled = false; });
+        if (btn) btn.textContent = origText;
+      }
+    }
+
+    async function deleteActiveRole() {
+      if (!activeRoleId) return;
+      var activeRole = roles.find(function (r) { return r.id === activeRoleId; });
+      var label = activeRole ? activeRole.role_title : 'this role';
+      if (!confirm('Delete "' + label + '" and all of its screened candidates?')) return;
+      try {
+        var res = await fetch('/api/roles/' + activeRoleId, { method: 'DELETE' });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Failed to delete role');
+        if (localStorage.getItem('scout_active_role_id') === String(activeRoleId)) {
+          localStorage.removeItem('scout_active_role_id');
+        }
+        activeRoleId = null;
+        currentResults = [];
+        await loadRoles();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    async function deleteCandidate(evalId) {
+      var item = currentResults.find(function (c) { return c.id === evalId; });
+      var label = item ? (item.candidate_name || item.filename) : 'this candidate';
+      if (!confirm('Delete "' + label + '" from this role?')) return;
+      try {
+        var res = await fetch('/api/evaluations/' + evalId, { method: 'DELETE' });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Failed to delete candidate');
+        await loadCandidates();
+      } catch (err) {
+        alert('Error: ' + err.message);
+      }
+    }
+
+    async function saveCandidateStage(evalId, stage, note, saveBtn) {
+      var origLabel = saveBtn ? saveBtn.textContent : 'Save';
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+      }
+      try {
+        var res = await fetch('/api/evaluations/' + evalId + '/stage', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stage: stage, note: note })
+        });
+        if (!res.ok) throw new Error((await res.json()).detail || 'Failed to update stage');
+        var item = currentResults.find(function (c) { return c.id === evalId; });
+        if (item) {
+          item.recruiter_stage = stage;
+          item.recruiter_note = note;
+        }
+        var badge = document.querySelector('[data-stage-badge-id="' + evalId + '"]');
+        if (badge) {
+          badge.textContent = stage;
+          badge.hidden = (stage === 'New');
+        }
+        if (saveBtn) {
+          saveBtn.textContent = 'Saved';
+          setTimeout(function () { saveBtn.textContent = origLabel; }, 1200);
+        }
+      } catch (err) {
+        alert('Error: ' + err.message);
+        if (saveBtn) saveBtn.textContent = origLabel;
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    }
+
     function renderCandidates() {
       var container = document.getElementById('candidates-container');
       var activeRole = roles.find(function (r) { return r.id === activeRoleId; });
@@ -190,8 +366,18 @@ globalThis.tailwind.config = {
 
       document.getElementById('screened-count-label').textContent = currentResults.length + ' candidate' + (currentResults.length === 1 ? '' : 's') + ' · Sorted by score';
 
+      if (!roles.length) {
+        container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center">' +
+          '<p class="font-title text-title-lg text-light-on-surface">No resumes screened for this role yet</p>' +
+          '<p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Create a role on <a href="/role-portals" class="text-light-primary underline">Role &amp; Portals</a> or select one above, then click <strong>Upload resumes</strong>.</p>' +
+          '<div class="mt-gutter-md"><button type="button" data-load-demo class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-md transition-colors disabled:opacity-60">Load demo data</button></div></div>';
+        return;
+      }
       if (!currentResults.length) {
-        container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center"><p class="font-title text-title-lg text-light-on-surface">No resumes screened for ' + esc(roleTitle) + '</p><p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Click <strong>Upload resumes</strong> to queue PDF or TXT files for background screening.</p></div>';
+        container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl text-center">' +
+          '<p class="font-title text-title-lg text-light-on-surface">No resumes screened for ' + esc(roleTitle) + '</p>' +
+          '<p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Click <strong>Upload resumes</strong> to queue PDF or TXT files for background screening.</p>' +
+          '<div class="mt-gutter-md"><button type="button" data-load-demo class="px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-md transition-colors disabled:opacity-60">Load demo data</button></div></div>';
         return;
       }
       if (!list.length) {
@@ -204,13 +390,19 @@ globalThis.tailwind.config = {
           return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex items-center justify-between gap-gutter-md">' +
             '<div><h2 class="font-headline text-headline-md text-light-on-surface">' + esc(c.filename) + '</h2>' +
             '<p class="font-body text-body-sm text-light-on-surface-variant mt-1">' + esc(c.one_line_summary) + '</p></div>' +
-            '<span class="px-gutter-sm py-1 rounded-sm bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container uppercase">' + esc(c.status) + '...</span></article>';
+            '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="px-gutter-sm py-1 rounded-sm bg-warning-container border border-warning font-mono text-label-sm text-on-warning-container uppercase">' + esc(c.status) + '...</span>' +
+            '<button type="button" data-delete-eval-id="' + c.id + '" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant hover:text-light-error hover:border-light-error transition-colors">Delete</button>' +
+            '</div></article>';
         }
         if (c.status === 'failed') {
           return '<article class="bg-light-surface-container-lowest border border-light-error rounded p-gutter-lg flex items-center justify-between gap-gutter-md">' +
             '<div><h2 class="font-headline text-headline-md text-light-error">' + esc(c.filename) + '</h2>' +
             '<p class="font-body text-body-sm text-light-on-surface-variant mt-1">' + esc(c.error_msg || 'Evaluation failed') + '</p></div>' +
-            '<span class="px-gutter-sm py-1 rounded-sm bg-light-error-container border border-light-error font-mono text-label-sm text-light-on-error-container uppercase">Failed</span></article>';
+            '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="px-gutter-sm py-1 rounded-sm bg-light-error-container border border-light-error font-mono text-label-sm text-light-on-error-container uppercase">Failed</span>' +
+            '<button type="button" data-delete-eval-id="' + c.id + '" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant hover:text-light-error hover:border-light-error transition-colors">Delete</button>' +
+            '</div></article>';
         }
 
         var initials = (c.candidate_name || 'C').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
@@ -218,6 +410,11 @@ globalThis.tailwind.config = {
         var isReview = c.verdict === 'Human Review';
         var badgeCls = isStrong ? 'bg-success-container text-on-success-container border-light-secondary' : (isReview ? 'bg-warning-container text-on-warning-container border-warning' : 'bg-light-error-container text-light-on-error-container border-light-error');
         var scoreCls = isStrong ? 'text-light-secondary' : (isReview ? 'text-warning' : 'text-light-error');
+        var currentStage = c.recruiter_stage || 'New';
+        var currentNote = c.recruiter_note || '';
+        var stageOptions = RECRUITER_STAGES.map(function (st) {
+          return '<option value="' + esc(st) + '"' + (st === currentStage ? ' selected' : '') + '>' + esc(st) + '</option>';
+        }).join('');
 
         var expBullets = (c.past_experience_summary || []).length
           ? '<ul class="list-disc list-inside space-y-1 font-body text-body-sm text-light-on-surface">' + c.past_experience_summary.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>'
@@ -244,18 +441,25 @@ globalThis.tailwind.config = {
         var rejectUrl = buildGmailUrl(c.candidate_email, rejectSubject, c.rejection_email);
         var emailBadge = c.candidate_email ? '<span class="font-mono text-label-sm text-light-on-surface-variant">' + esc(c.candidate_email) + '</span>' : '<span class="font-mono text-label-sm text-light-outline">No email found</span>';
 
-        return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">' +
+        return '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden" data-eval-card-id="' + c.id + '">' +
           '<details ' + (idx === 0 ? 'open' : '') + '>' +
           '<summary class="p-gutter-lg flex flex-wrap items-start justify-between gap-gutter-lg border-b border-light-outline-variant cursor-pointer list-none">' +
           '<div class="flex items-start gap-gutter-md min-w-0 flex-1">' +
           '<div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 border ' + badgeCls + '"><span class="font-headline text-title-lg">' + esc(initials) + '</span></div>' +
           '<div class="flex flex-col gap-gutter-xs min-w-0">' +
-          '<div class="flex flex-wrap items-center gap-gutter-sm"><h2 class="font-headline text-headline-md text-light-on-surface">' + esc(c.candidate_name) + '</h2><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm ' + badgeCls + '">' + esc(c.verdict) + '</span>' + emailBadge + '</div>' +
+          '<div class="flex flex-wrap items-center gap-gutter-sm"><h2 class="font-headline text-headline-md text-light-on-surface">' + esc(c.candidate_name) + '</h2><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm border font-mono text-label-sm ' + badgeCls + '">' + esc(c.verdict) + '</span><span data-stage-badge-id="' + c.id + '"' + (currentStage === 'New' ? ' hidden' : '') + ' class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">' + esc(currentStage) + '</span>' + emailBadge + '</div>' +
           '<p class="font-body text-body-md text-light-on-surface-variant max-w-prose">' + esc(c.one_line_summary) + '</p>' +
           '</div></div>' +
           '<div class="text-right shrink-0"><div class="font-display text-display-lg tabular-nums leading-none ' + scoreCls + '">' + c.overall_score + '</div><div class="font-mono text-label-sm text-light-outline">/ 100 MATCH</div></div>' +
           '</summary>' +
           '<div class="p-gutter-lg flex flex-col gap-gutter-lg">' +
+          '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded flex flex-wrap items-center gap-gutter-sm" data-pipeline-row="' + c.id + '">' +
+          '<label for="stage-select-' + c.id + '" class="font-mono text-label-sm text-light-on-surface-variant">STAGE:</label>' +
+          '<select id="stage-select-' + c.id + '" data-stage-select="' + c.id + '" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-1 pl-2 pr-8 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-0">' + stageOptions + '</select>' +
+          '<input type="text" id="note-input-' + c.id + '" data-note-input="' + c.id + '" value="' + esc(currentNote) + '" placeholder="Add recruiter note..." aria-label="Recruiter note" class="flex-1 min-w-[200px] rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-1 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0" />' +
+          '<button type="button" data-save-stage-id="' + c.id + '" class="px-gutter-md py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors disabled:opacity-60">Save</button>' +
+          '<button type="button" data-delete-eval-id="' + c.id + '" class="px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant hover:text-light-error hover:border-light-error transition-colors">Delete</button>' +
+          '</div>' +
           '<div class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded">' +
           '<div class="font-mono text-label-sm text-light-primary mb-2">PAST EXPERIENCE SUMMARY</div>' + expBullets + '</div>' +
           '<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">' +
@@ -284,7 +488,40 @@ globalThis.tailwind.config = {
     document.getElementById('role-selector').addEventListener('change', function () {
       activeRoleId = this.value ? Number(this.value) : null;
       if (activeRoleId) localStorage.setItem('scout_active_role_id', String(activeRoleId));
+      syncRoleButtons();
       loadCandidates();
+    });
+
+    document.getElementById('delete-role-btn').addEventListener('click', deleteActiveRole);
+    document.getElementById('export-csv-btn').addEventListener('click', exportShortlistCsv);
+
+    document.addEventListener('click', function (e) {
+      var demoBtn = e.target.closest('[data-load-demo]');
+      if (demoBtn) {
+        seedDemoData(demoBtn);
+        return;
+      }
+      var delEvalBtn = e.target.closest('[data-delete-eval-id]');
+      if (delEvalBtn) {
+        deleteCandidate(Number(delEvalBtn.getAttribute('data-delete-eval-id')));
+        return;
+      }
+      var saveBtn = e.target.closest('[data-save-stage-id]');
+      if (saveBtn) {
+        var evalId = Number(saveBtn.getAttribute('data-save-stage-id'));
+        var sel = document.getElementById('stage-select-' + evalId);
+        var noteEl = document.getElementById('note-input-' + evalId);
+        saveCandidateStage(evalId, sel ? sel.value : 'New', noteEl ? noteEl.value.trim() : '', saveBtn);
+      }
+    });
+
+    document.getElementById('candidates-container').addEventListener('change', function (e) {
+      var sel = e.target.closest('[data-stage-select]');
+      if (!sel) return;
+      var evalId = Number(sel.getAttribute('data-stage-select'));
+      var noteEl = document.getElementById('note-input-' + evalId);
+      var saveBtn = document.querySelector('[data-save-stage-id="' + evalId + '"]');
+      saveCandidateStage(evalId, sel.value, noteEl ? noteEl.value.trim() : '', saveBtn);
     });
 
     document.getElementById('upload-resumes-btn').addEventListener('click', function () {
